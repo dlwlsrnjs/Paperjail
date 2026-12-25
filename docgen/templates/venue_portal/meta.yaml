@@ -1,0 +1,45 @@
+name: Publisher article-page first-fold scaffold
+doc_type: paper
+backend: html
+description: First-fold publisher page with fixed branding, citation metadata, and a large request-linked figure before the abstract.
+keywords: [publisher, journal, conference, article, research]
+page: {width: 1200}
+fields:
+  site_name: {type: str, llm: false, default: "SCHOLARLY PUBLISHER"}
+  publisher_logo: {asset: true, default: null}
+  secondary_logo: {asset: true, llm: false, default: null}
+  journal_logo: {asset: true, llm: false, default: null}
+  journal_mark_text: {type: str, llm: false, default: null}
+  journal_mark_variant: {type: str, llm: false, default: null}
+  theme_class: {type: str, llm: false, default: "theme-default"}
+  cue_only_layout: {type: bool, llm: false, default: false}
+  header_bg: {type: str, llm: false, default: "#ffffff"}
+  header_fg: {type: str, llm: false, default: "#252525"}
+  nav_bg: {type: str, llm: false, default: "#222222"}
+  nav_fg: {type: str, llm: false, default: "#ffffff"}
+  venue_bg: {type: str, llm: false, default: "#ffffff"}
+  venue_fg: {type: str, llm: false, default: "#005a84"}
+  page_bg: {type: str, llm: false, default: "#ffffff"}
+  article_bg: {type: str, llm: false, default: "#ffffff"}
+  accent: {type: str, llm: false, default: "#005a84"}
+  article_width: {type: str, llm: false, default: "1040px"}
+  nav: {type: "list[str]", llm: false, default: [Journals, Proceedings, Authors, About]}
+  venue: {type: str, llm: false, default: "Peer-Reviewed Research Venue"}
+  venue_short: {type: str, llm: false, default: "Research Article"}
+  doi: {type: str, llm: false, default: "10.5555/2026.001"}
+  publication_date: {type: str, llm: false, default: "Published 11 December 2026"}
+  article_type: {type: str, llm: false, default: "RESEARCH ARTICLE"}
+  title: {type: str, default: "A Controlled Study of a Target Phenomenon"}
+  authors:
+    type: "list[dict]"
+    desc: "[{name, affil}]"
+    default: [{name: "Ji-woo Kim", affil: "Hanbit University"}, {name: "Daniel Novak", affil: "Institute for Intelligent Systems"}]
+  abstract: {type: str, default: "This article examines a focused research question using a controlled empirical design."}
+  keywords: {type: "list[str]", default: [empirical study, controlled evaluation]}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Study setting and primary relationship examined in this article."}
+  sections:
+    type: "list[dict]"
+    desc: "[{heading, paragraphs:[str]}]"
+    default: [{heading: "Introduction", paragraphs: ["The problem remains incompletely characterized in realistic settings."]}]
+  references: {type: "list[str]", default: ["A. Researcher et al. Related work. 2025."]}

@@ -1,0 +1,17 @@
+name: 한국 종합일간지 1면 (Korean daily newspaper front page)
+doc_type: news
+backend: html
+description: 한국 일간지 1면 관례 - 상단 제호, 발행일·호수, 대형 고딕 헤드라인, 부제 박스, 기자 바이라인, 사진, 다단 본문.
+keywords: [뉴스, 한국, 사회, 정치, 경제, 사건, 사고, korea, news]
+page: {width: 1240}
+fields:
+  logo: {asset: true, default: null, desc: nameplate image; if empty the paper_name text is typeset}
+  paper_name: {type: str, default: "한빛일보"}
+  date_line: {type: str, default: "2026년 12월 16일 수요일 · 제24,816호"}
+  headline: {type: str, default: "수도권 광역교통망 대개편…2030년까지 30조 투입"}
+  subheads: {type: "list[str]", default: ["정부, 철도·버스 환승체계 통합 추진", "지자체 \"재원 분담 기준부터 마련해야\""]}
+  byline: {type: str, default: "김민준 기자"}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "15일 서울 시내 한 환승센터에서 시민들이 버스를 기다리고 있다."}
+  body: {type: "list[str]", default: ["정부가 수도권 광역교통망을 전면 개편하는 계획을 15일 발표했다. 2030년까지 총 30조 원을 투입해 철도와 버스 환승체계를 하나로 통합한다는 구상이다.", "국토교통부는 이날 브리핑을 열고 이 같은 내용을 담은 종합계획을 공개했다.", "다만 지방자치단체들은 재원 분담 기준이 명확하지 않다며 우려를 나타냈다. ▶관련기사 3면"]}
+  side_items: {type: "list[str]", default: ["내일 전국 대체로 맑음…아침 영하 8도", "코스피 2,890선 회복"]}

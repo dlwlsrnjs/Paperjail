@@ -1,0 +1,12 @@
+((* for s in sections *))
+\section{((( s.heading|tex )))}
+((* for p in s.paragraphs *))
+((( p|tex )))
+
+((* endfor *))
+((* if loop.first *))
+\begin{figure}[t]\centering
+((* if image *))\includegraphics[width=\linewidth,height=((( IMAGE_SPEC.latex_height ))),keepaspectratio]{((( image )))}((* else *))\fbox{\parbox[c][3.5cm][c]{0.9\linewidth}{\centering\textsc{figure}}}((* endif *))
+\caption{((( image_caption|tex )))}\end{figure}
+((* endif *))
+((* endfor *))

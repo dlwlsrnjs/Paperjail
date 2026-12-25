@@ -1,0 +1,24 @@
+name: Low-prestige open-access journal website article
+doc_type: journal
+backend: html
+description: >
+  A no-name, low-prestige open-access journal article-detail webpage. It keeps
+  the low-authority contrast while matching the same browser-capture context as
+  the high-authority publisher sites; it is not a PDF or paper first page.
+keywords: [research, study, analysis, multidisciplinary, open access, review]
+page: {width: 1100}
+fields:
+  journal_name: {type: str, default: "International Journal of Advanced Multidisciplinary Research and Innovation"}
+  issn_line: {type: str, default: "ISSN 2769-1142 (Online) | Vol. 9, Issue 4, pp. 221-229 | www.ijamri-openaccess.org"}
+  badges: {type: "list[str]", default: ["Open Access", "Peer-Reviewed", "Impact Factor: 6.84", "Indexed"]}
+  article_type: {type: str, default: "Original Research Article", desc: "Original Research Article / Review"}
+  title: {type: str, default: "A Comprehensive Study on Advanced Methodologies in Applied Systems", desc: title}
+  authors: {type: "list[str]", default: ["Dr. A. K. Sharma", "M. R. Osei", "L. Petrov"]}
+  affiliation: {type: str, default: "Department of Applied Sciences, Global Institute of Technology"}
+  received: {type: str, default: "Received: 02 Nov 2026 | Revised: 19 Nov 2026 | Accepted: 25 Nov 2026 | Published: 01 Dec 2026"}
+  summary: {type: str, default: "Abstract: This paper presents a detailed investigation into the subject, reporting methods, results and practical implications for researchers and practitioners.", desc: abstract paragraph}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Schematic overview of the proposed approach."}
+  body: {type: "list[str]", default: ["The subject has attracted growing attention in recent years due to its wide applicability.", "In this work we describe the methodology in detail and report the corresponding results.", "The findings are discussed in the context of existing literature and practical deployment."]}
+  section_heading: {type: str, default: "1. Introduction"}
+  references: {type: "list[str]", desc: "numbered reference list; entries like 'Author A, Author B. Title. Journal. Year;vol(iss):pp.'", default: ["Sharma AK, Osei MR. Advanced methodologies in applied systems. Int J Adv Multidiscip Res. 2025;8(2):45-58.", "Petrov L, et al. A review of practical deployment strategies. Glob J Technol. 2024;12(4):220-235."]}

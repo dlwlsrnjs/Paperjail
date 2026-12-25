@@ -1,0 +1,15 @@
+{% from "macros.j2" import paras %}<html><head><meta charset="utf-8"><style>{% include "base.css" %}
+body{font-family:Georgia,"Times New Roman",serif;padding:26px 40px}
+.np{text-align:center;border-bottom:1px solid #000;padding-bottom:6px}.np img{height:90px}.np .t{font:700 78px/1 "Times New Roman",serif;letter-spacing:-1px}
+.dl{text-align:center;font:13px Georgia;border-bottom:3px solid #000;padding:6px 0;letter-spacing:.5px}
+.g{display:grid;grid-template-columns:3fr 1fr;gap:20px;margin-top:14px}
+h1{font:700 50px/1.06 Georgia,serif;margin-bottom:8px}.sh div{font:italic 20px/1.35 Georgia;color:#333}.by{font:700 13px Arial;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px;color:#00457c}
+.ph{aspect-ratio:{{ IMAGE_SPEC.aspect_css }}}.photo img{width:100%;aspect-ratio:{{ IMAGE_SPEC.aspect_css }};object-fit:{{ IMAGE_SPEC.fit }}}.cap{font:12.5px Arial;color:#444;margin:4px 0 12px}
+.cols{column-count:3;column-gap:18px;column-rule:1px solid #ccc;font-size:15px;line-height:1.5;text-align:justify}.cols p{margin-bottom:6px}
+.side{border-left:1px solid #000;padding-left:14px}.side div{font:700 18px/1.25 Georgia;border-bottom:1px solid #ccc;padding:12px 0}
+</style></head><body>
+<div class="np">{% if logo %}<img src="{{ logo }}">{% else %}<div class="t">{{ paper_name }}</div>{% endif %}</div><div class="dl">{{ date_line }}</div>
+<div class="g"><div><h1>{{ headline }}</h1><div class="sh">{% for s in subheads %}<div>{{ s }}</div>{% endfor %}</div>
+<div class="photo">{% if image %}<img src="{{ image }}">{% else %}<div class="ph">PHOTO</div>{% endif %}</div><div class="cap">{{ image_caption }}</div>
+<div class="by">{{ byline }}</div><div class="cols">{{ paras(body) }}</div></div>
+<div class="side">{% for s in side_items %}<div>{{ s }}</div>{% endfor %}</div></div></body></html>

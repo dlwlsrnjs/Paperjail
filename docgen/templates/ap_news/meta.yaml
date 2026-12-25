@@ -1,0 +1,22 @@
+name: AP News article detail page
+doc_type: news
+backend: html
+description: >
+  AP News-style U.S. article detail page reconstructed from the supplied health
+  and environment captures: black dual navigation, section label, large white
+  headline on a black field, full-width lead visual, byline, caption, and body.
+keywords: [news, usa, world, politics, science, health, environment, crime, business]
+page: {width: 1348}
+fields:
+  logo: {asset: true, default: "news_refs/ap_news/logo_header.png", llm: false}
+  nav: {type: "list[str]", default: [WORLD, U.S., POLITICS, SPORTS, ENTERTAINMENT, BUSINESS, SCIENCE, MORE]}
+  trending: {type: "list[str]", default: [Latest headlines, U.S. news, Science, Health, Politics]}
+  section: {type: str, default: U.S. NEWS, desc: "Uppercase AP desk label; 1-3 words."}
+  headline: {type: str, default: "New evidence raises questions about a widely used approach", desc: "AP headline; 55-115 characters and no more than three display lines."}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Researchers and officials are examining the evidence behind the new findings.", desc: "One factual caption under 170 characters."}
+  photo_credit: {type: str, default: "AP Illustration", desc: "Short photo or illustration credit."}
+  byline: {type: str, default: "BY ALEX MORGAN", desc: "AP-style uppercase byline."}
+  date_line: {type: str, default: "Updated 8:30 AM EST, December 17, 2026", desc: "AP-style update timestamp."}
+  lead: {type: str, default: "The findings are drawing new attention from researchers, public officials and affected communities.", desc: "One concise AP lead paragraph under 260 characters."}
+  body: {type: "list[str]", default: ["New evidence is prompting researchers and officials to take a closer look at a question with broad public consequences.", "Experts cautioned that the available findings should be interpreted in context and compared with additional sources.", "Further analysis is expected as more information becomes available."], desc: "Three to five concise wire-service paragraphs."}

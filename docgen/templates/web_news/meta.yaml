@@ -1,0 +1,20 @@
+name: Online news article page (international news site style)
+doc_type: news
+backend: html
+description: Modern news website article - colored top bar with site name and nav, section label, headline, standfirst, byline/time, hero image, body, related sidebar.
+keywords: [news, online, world, technology, health, crime, politics, business]
+page: {width: 1100}
+fields:
+  brand_color: {type: str, default: "#b80000"}
+  nav: {type: "list[str]", default: [Home, World, Business, Technology, Science, Health]}
+  section: {type: str, default: Technology}
+  logo: {asset: true, default: null, desc: nameplate image; if empty the paper_name text is typeset}
+  paper_name: {type: str, default: "GLOBAL WIRE"}
+  date_line: {type: str, default: "16 December 2026 · 3 min read"}
+  headline: {type: str, default: "Regulators unveil new framework for AI safety testing"}
+  subheads: {type: "list[str]", default: ["The guidelines set out how developers must evaluate advanced systems before release."]}
+  byline: {type: str, default: "Sarah Whitfield, Technology correspondent"}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "The framework was presented at a briefing on Tuesday."}
+  body: {type: "list[str]", default: ["Regulators on Tuesday published a long-awaited framework that sets out how developers should test advanced AI systems.", "The rules require independent evaluation and public reporting of results.", "Industry groups said they welcomed the clarity but raised concerns about timelines."]}
+  side_items: {type: "list[str]", default: ["What the new rules mean for start-ups", "Explained: how AI models are evaluated"]}

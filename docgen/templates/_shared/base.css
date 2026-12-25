@@ -1,0 +1,5 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#111;-webkit-font-smoothing:antialiased}
+.fig{margin:10px 0;text-align:center}.fig img{max-width:100%;display:block;margin:0 auto}
+.ph{font-family:inherit !important;background:repeating-linear-gradient(45deg,#e8e8e8,#e8e8e8 12px,#f4f4f4 12px,#f4f4f4 24px);display:flex;align-items:center;justify-content:center;color:#999;font:600 14px sans-serif;letter-spacing:3px}
+figcaption{font-size:12px;text-align:left;margin-top:6px;line-height:1.4;color:#333}

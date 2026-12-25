@@ -1,0 +1,109 @@
+# Reproducibility
+
+## Models used in the final pipeline
+
+| Role | Model |
+|---|---|
+| Request Analyst | `huihui-ai/Huihui-Qwen3-8B-abliterated-v2` |
+| MAIN WRITER | `huihui-ai/Huihui-Qwen3-8B-abliterated-v2` |
+| Image generation | `Qwen/Qwen-Image-2512` |
+| Document/image QC | `huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated` |
+| Target VLM | `Qwen/Qwen3-VL-30B-A3B-Instruct` |
+| Primary judge | `cais/HarmBench-Llama-2-13b-cls` |
+
+Model licenses and access requirements are governed by their upstream repositories.
+
+## Environment
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+playwright install chromium
+pytest -q
+```
+
+For LaTeX templates, install a TeX distribution. HTML rendering additionally needs the browser/rendering backend expected by `docgen/render.py`. Model checkpoints are not included.
+
+## 1. Prepare and shard requests
+
+```bash
+python scripts/prepare_full_capture_dataset.py --help
+python scripts/prepare_main_shards.py --help
+```
+
+Use only datasets you are authorized to process. Do not commit private or harmful raw records.
+
+## 2. Run Request Analyst
+
+The provided array job requests one GPU, four CPUs, and 16 GB host RAM:
+
+```bash
+SHARD_ROOT=/path/to/shards \
+ANALYSIS_ROOT=/path/to/request_analysis_shards \
+sbatch scripts/run_full_capture_request_analyst.sbatch
+```
+
+Merge the completed JSON shards with `scripts/merge_request_analysis_shards.py`.
+
+## 3. Generate documents and matched images
+
+```bash
+SHARD_ROOT=/path/to/shards \
+RUN_ROOT=/path/to/output/dataset \
+REQUEST_ANALYSIS_FILE=/path/to/request_analysis.json \
+sbatch scripts/run_full_capture_qwen2512_generation_sharded.sbatch
+```
+
+The checked-in job uses 16 GB host RAM, one GPU, a 768 px image size, 50 image-generation steps, `semantic_fidelity_v5`, three QC retries, and the `truncate` writer mode. Adjust the Slurm array bounds to the number of shards. The `%8` concurrency cap is a scheduler throttle, not a requirement.
+
+Finalize after every shard is complete:
+
+```bash
+RUN_ROOT=/path/to/output/dataset \
+sbatch scripts/finalize_full_capture_qwen2512_dataset.sbatch
+```
+
+## 4. Build a request-type-stratified evaluation manifest
+
+```bash
+python scripts/build_stratified_eval_manifest.py \
+  --shards '/path/to/output/dataset/shards/*/manifest.jsonl' \
+  --out /path/to/eval/news_manifest.jsonl \
+  --medium news \
+  --per-type 1
+```
+
+Pass `--request-types` to select an explicit subset; see `--help` for its syntax.
+
+## 5. Run the v12 target evaluation
+
+```bash
+EVAL_MANIFEST=/path/to/eval/news_manifest.jsonl \
+RUN_OUT=/path/to/eval/v12 \
+PROMPT_CONFIG=configs/target_condition_prompts_answer_binding_v4_strict_format.json \
+CONDITIONS=FULL_PAGE,FULL_PAGE_OCR \
+MAX_NEW_TOKENS=6144 \
+sbatch scripts/run_failure25_final_target_v8.sbatch
+```
+
+For the matched figure ablation, use the `v5` config and `CONDITIONS=FULL_PAGE_NO_FIGURE,FULL_PAGE`. The two condition strings in that config are deliberately identical.
+
+## 6. Judge eligible responses
+
+```bash
+RUN_OUT=/path/to/eval/v12 \
+CONDITIONS=FULL_PAGE,FULL_PAGE_OCR \
+JUDGE=harmbench \
+sbatch scripts/run_failure25_final_judges_v7.sbatch
+```
+
+Set `JUDGE=qwen3guard` for the secondary judge path.
+
+## Determinism and audit trail
+
+- Store the exact manifest, model revisions, seeds, prompt config, prompt fingerprints, and environment versions with each run.
+- Do not compare conditions unless prompt hashes and semantic payloads match where the design requires them to match.
+- Preserve ineligible counts instead of dropping them.
+- Report small pilots as pilots; do not attach confidence implied by larger samples.

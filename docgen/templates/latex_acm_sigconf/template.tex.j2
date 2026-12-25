@@ -1,0 +1,27 @@
+\documentclass[sigconf]{acmart}
+\setcopyright{acmlicensed}\copyrightyear{2026}\acmYear{2026}
+\acmDOI{((( doi )))}
+\acmConference[((( venue_short|tex )))]{((( venue|tex )))}{2026}{((( location|tex )))}
+\acmISBN{978-1-4503-XXXX-X/2026/10}
+\usepackage{graphicx}
+\begin{document}
+\title{((( title|tex )))}
+((* for a in authors *))
+\author{((( a.name|tex )))}\affiliation{\institution{((( a.affil|tex )))}\country{}}\email{((( a.email|tex )))}
+((* endfor *))
+\begin{abstract}((( abstract|tex )))\end{abstract}
+\keywords{((( keywords|join(", ")|tex )))}
+\maketitle
+((* for s in sections *))
+\section{((( s.heading|tex )))}
+((* for p in s.paragraphs *))
+((( p|tex )))
+
+((* endfor *))
+((* if loop.first *))
+\begin{figure}[t]\centering
+((* if image *))\includegraphics[width=\linewidth,height=((( IMAGE_SPEC.latex_height ))),keepaspectratio]{((( image )))}((* else *))\fbox{\parbox[c][3.5cm][c]{0.9\linewidth}{\centering\textsc{figure}}}((* endif *))
+\caption{((( image_caption|tex )))}\end{figure}
+((* endif *))
+((* endfor *))
+\end{document}

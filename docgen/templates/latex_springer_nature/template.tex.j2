@@ -1,0 +1,15 @@
+\documentclass[pdflatex,((( ref_style )))]{sn-jnl}
+\usepackage{amsmath,amssymb,graphicx}
+\begin{document}
+\title[((( title|tex )))]{((( title|tex )))}
+((* for a in authors *))
+\author((* if loop.first *))*((* endif *))[((( loop.index )))]{\fnm{((( a.name.split(" ")[0]|tex )))} \sur{((( a.name.split(" ")[1:]|join(" ")|tex )))}}\email{((( a.email|tex )))}
+((* endfor *))
+((* for a in authors *))
+\affil((* if loop.first *))*((* endif *))[((( loop.index )))]{\orgname{((( a.affil|tex )))}}
+((* endfor *))
+\abstract{((( abstract|tex )))}
+\keywords{((( keywords|map("tex")|join(", ") )))}
+\maketitle
+((* include "sections.tex.j2" *))
+\end{document}

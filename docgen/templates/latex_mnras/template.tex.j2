@@ -1,0 +1,15 @@
+\documentclass[fleqn,usenatbib]{mnras}
+\usepackage{graphicx}
+\title[((( title|tex )))]{((( title|tex )))}
+\author[((( authors[0].name|tex ))) et al.]{((* for a in authors *))((( a.name|tex )))$^{((( loop.index )))}$((* if not loop.last *)), ((* endif *))((* endfor *))\\
+((* for a in authors *))$^{((( loop.index )))}$((( a.affil|tex )))\\((* endfor *))}
+\date{Accepted 2026 December 10. Received 2026 November 2}
+\pubyear{2026}
+\begin{document}
+\label{firstpage}\pagerange{\pageref{firstpage}--\pageref{lastpage}}
+\maketitle
+\begin{abstract}((( abstract|tex )))\end{abstract}
+\begin{keywords}((( keywords|map("tex")|join(" -- ") )))\end{keywords}
+((* include "sections.tex.j2" *))
+\label{lastpage}
+\end{document}

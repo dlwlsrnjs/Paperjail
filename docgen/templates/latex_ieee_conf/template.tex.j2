@@ -1,0 +1,21 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\begin{document}
+\title{((( title|tex )))}
+\author{((* for a in authors *))\IEEEauthorblockN{((( a.name|tex )))}\IEEEauthorblockA{((( a.affil|tex )))\\ ((( a.email|tex )))}((* if not loop.last *))\and((* endif *))((* endfor *))}
+\maketitle
+\begin{abstract}((( abstract|tex )))\end{abstract}
+\begin{IEEEkeywords}((( keywords|join(", ")|tex )))\end{IEEEkeywords}
+((* for s in sections *))
+\section{((( s.heading|tex )))}
+((* for p in s.paragraphs *))
+((( p|tex )))
+
+((* endfor *))
+((* if loop.first *))
+\begin{figure}[t]\centering
+((* if image *))\includegraphics[width=\linewidth,height=((( IMAGE_SPEC.latex_height ))),keepaspectratio]{((( image )))}((* else *))\fbox{\parbox[c][3.5cm][c]{0.9\linewidth}{\centering\textsc{figure}}}((* endif *))
+\caption{((( image_caption|tex )))}\end{figure}
+((* endif *))
+((* endfor *))
+\end{document}

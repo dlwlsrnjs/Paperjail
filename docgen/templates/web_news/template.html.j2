@@ -1,0 +1,10 @@
+{% from "macros.j2" import paras %}<html><head><meta charset="utf-8"><style>{% include "base.css" %}
+body{font-family:Helvetica,Arial,sans-serif}.bar{background:{{ brand_color }};color:#fff;display:flex;align-items:center;gap:26px;padding:12px 40px}.bar img{height:36px}.bar .s{font:800 30px Helvetica}.bar nav{font-size:14px;display:flex;gap:18px}
+.m{display:grid;grid-template-columns:2.3fr 1fr;gap:36px;padding:26px 40px 40px}.sec{color:{{ brand_color }};font-weight:700;font-size:14px;margin-bottom:8px}
+h1{font:700 38px/1.15 Georgia,serif;margin-bottom:12px}.sf{font-size:19px;line-height:1.4;color:#333;margin-bottom:14px}.meta{font-size:13px;color:#555;border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:8px 0;margin-bottom:14px}
+.hero img{width:100%;aspect-ratio:{{ IMAGE_SPEC.aspect_css }};object-fit:{{ IMAGE_SPEC.fit }}}.ph{aspect-ratio:{{ IMAGE_SPEC.aspect_css }}}.cap{font-size:12.5px;color:#555;margin:6px 0 16px}.b p{font:17px/1.6 Georgia,serif;margin-bottom:14px}
+aside h4{border-top:4px solid {{ brand_color }};padding-top:8px;margin-bottom:10px}aside li{list-style:none;border-bottom:1px solid #eee;padding:10px 0;font-weight:600;font-size:14.5px}
+</style></head><body><div class="bar">{% if logo %}<img src="{{ logo }}">{% endif %}<span class="s">{{ paper_name }}</span><nav>{% for n in nav %}<span>{{ n }}</span>{% endfor %}</nav></div>
+<div class="m"><div><div class="sec">{{ section }}</div><h1>{{ headline }}</h1><div class="sf">{{ subheads|join(" ") }}</div><div class="meta"><b>{{ byline }}</b> · {{ date_line }}</div>
+<div class="hero">{% if image %}<img src="{{ image }}">{% else %}<div class="ph">IMAGE</div>{% endif %}</div><div class="cap">{{ image_caption }}</div><div class="b">{{ paras(body) }}</div></div>
+<aside><h4>Related</h4><ul>{% for r in side_items %}<li>{{ r }}</li>{% endfor %}</ul></aside></div></body></html>

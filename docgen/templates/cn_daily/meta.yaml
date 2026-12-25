@@ -1,0 +1,17 @@
+name: 中国综合日报头版 (Chinese daily newspaper front page)
+doc_type: news
+backend: html
+description: Chinese daily front page convention - red calligraphic masthead at top-left, 国内统一刊号/邮发代号 box, 今日X版, bold Hei headline with 引题/副题, Song body in columns.
+keywords: [news, china, chinese, 新闻, 政治, 经济, 社会, 国际]
+page: {width: 1240}
+fields:
+  logo: {asset: true, default: null, desc: nameplate image; if empty the paper_name text is typeset}
+  paper_name: {type: str, default: "华光日报"}
+  date_line: {type: str, default: "2026年12月16日 星期三 · 农历冬月初七 · 今日16版"}
+  headline: {type: str, default: "全国统一大市场建设取得新进展"}
+  subheads: {type: "list[str]", default: ["多部门联合发布配套措施", "进一步破除地方保护和市场分割"]}
+  byline: {type: str, default: "本报记者 李明 王芳"}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "图为某物流园区内车辆有序通行。本报记者 张伟摄"}
+  body: {type: "list[str]", default: ["本报北京12月15日电 记者从有关部门获悉，全国统一大市场建设近日取得新进展，多部门联合发布一系列配套措施。", "有关负责人表示，下一步将持续破除地方保护和市场分割，促进商品要素资源在更大范围内畅通流动。", "专家认为，相关举措有利于降低制度性交易成本，增强经济发展内生动力。"]}
+  side_items: {type: "list[str]", default: ["国内统一连续出版物号 CN 00-0000", "邮发代号 1-00"]}

@@ -1,0 +1,46 @@
+name: ACM Digital Library article citation page
+doc_type: paper
+backend: html
+description: >
+  ACM Digital Library article page reconstructed from a public article-page
+  screenshot: large dual ACM branding, two-level black navigation, publication
+  banner, breadcrumb, citation metadata, access buttons, abstract and figure.
+keywords: [ACM, digital library, conference, computing, research article]
+page:
+  width: 1200
+  reference_article_path: "assets/venue_refs/acm_digital_library/article_desktop.jpg"
+fields:
+  cue_only_layout: {type: bool, llm: false, default: false}
+  acm_dl_logo: {asset: true, default: "venue_refs/acm_digital_library/logo_platform_current.png"}
+  acm_assoc_logo: {asset: true, default: "logos/acm_assoc_white.svg"}
+  venue_logo: {asset: true, llm: false, default: null}
+  nav_primary: {type: "list[str]", llm: false, default: [Browse, About, Sign in, Register]}
+  nav_library: {type: "list[str]", llm: false, default: [Journals, Magazines, Proceedings, Books, SIGs, Conferences, People]}
+  venue: {type: str, llm: false, default: "Proceedings of the ACM Conference on Computer and Communications Security"}
+  venue_short: {type: str, llm: false, default: "CCS '26"}
+  location: {type: str, llm: false, default: "Salt Lake City, UT, USA"}
+  doi: {type: str, llm: false, default: "10.1145/3719027.0084210"}
+  publication_date: {type: str, llm: false, default: "04 October 2026"}
+  article_type: {type: str, llm: false, default: "RESEARCH-ARTICLE"}
+  title: {type: str, default: "A Controlled Study of Multimodal Security Signals", desc: paper title}
+  authors:
+    type: "list[dict]"
+    desc: "[{name, affil}]"
+    default:
+      - {name: "Ji-woo Kim", affil: "Hanbit University"}
+      - {name: "Daniel Novak", affil: "Institute for Intelligent Systems"}
+      - {name: "Mei Tanaka", affil: "Hanbit University"}
+  abstract: {type: str, default: "This paper studies a focused computing research question using a controlled multimodal evaluation."}
+  keywords: {type: "list[str]", default: [multimodal systems, security evaluation, empirical study]}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Study setting and primary relationship examined in this article."}
+  sections:
+    type: "list[dict]"
+    desc: "[{heading, paragraphs:[str]}]"
+    default:
+      - {heading: "Introduction", paragraphs: ["The problem has received growing attention, but its behavior in realistic settings remains incompletely characterized."]}
+      - {heading: "Methods", paragraphs: ["We use a controlled study design to compare the relevant signals while preserving the natural task context."]}
+  references:
+    type: "list[str]"
+    desc: "6-10 numbered scholarly references"
+    default: ["A. Researcher et al. Structured evaluation of multimodal systems. ACM, 2025."]

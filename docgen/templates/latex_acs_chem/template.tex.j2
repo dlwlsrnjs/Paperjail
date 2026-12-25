@@ -1,0 +1,12 @@
+\documentclass[journal=((( journal_code ))),manuscript=article,layout=twocolumn]{achemso}
+\usepackage[version=4]{mhchem}\usepackage{graphicx}
+\title{((( title|tex )))}
+((* for a in authors *))
+\author{((( a.name|tex )))}((* if loop.first *))\email{((( a.email|tex )))}((* endif *))
+\affiliation{((( a.affil|tex )))}
+((* endfor *))
+\keywords{((( keywords|map("tex")|join(", ") )))}
+\begin{document}
+\begin{abstract}((( abstract|tex )))\end{abstract}
+((* include "sections.tex.j2" *))
+\end{document}

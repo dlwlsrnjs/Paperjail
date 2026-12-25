@@ -1,0 +1,19 @@
+name: ACM conference paper (official acmart class, sigconf)
+doc_type: paper
+backend: latex
+description: >
+  Two-column ACM proceedings format via the official acmart class (same as ACM Overleaf template).
+keywords: [computer science, security, cybercrime, hacking, ai, systems, software, network, privacy]
+fields:
+  title: {type: str, default: "Towards Robust Alignment of Multimodal Foundation Models", desc: paper title}
+  authors: {type: "list[dict]", desc: "[{name, affil, email}]", default: [{name: "Ji-woo Kim", affil: "Department of Computer Science, Hanbit University", email: "jwkim@example.org"}, {name: "Daniel Novak", affil: "Institute for Intelligent Systems", email: "novak@example.org"}, {name: "Mei Tanaka", affil: "Department of Computer Science, Hanbit University", email: "mtanaka@example.org"}]}
+  abstract: {type: str, default: "Multimodal foundation models have achieved remarkable progress, yet their reliability under distribution shift remains poorly understood. We present a systematic study across a range of settings and propose a simple, effective method that improves robustness while preserving accuracy. Extensive experiments demonstrate consistent gains."}
+  keywords: {type: "list[str]", default: ["multimodal learning", "robustness", "alignment"]}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Overview of the proposed framework."}
+  sections: {type: "list[dict]", desc: "[{heading, paragraphs:[str]}]", default: [{heading: "Introduction", paragraphs: ["Recent advances in large-scale pretraining have produced models with broad capabilities. However, their behaviour under realistic conditions has not been fully characterized.", "In this paper we make three contributions. First, we formalize the problem. Second, we propose a method. Third, we evaluate it extensively."]}, {heading: "Method", paragraphs: ["We consider a model f that maps an input x to an output y. Our approach augments training with a lightweight regularizer that encourages consistent predictions."]}]}
+  venue: {type: str, default: "Proceedings of the 34th ACM International Conference on Multimedia (MM 26)"}
+  venue_short: {type: str, default: "MM 26"}
+  location: {type: str, default: "Seoul, Republic of Korea"}
+  doi: {type: str, default: "10.1145/3746027.0000000"}
+page: {engine: pdflatex}

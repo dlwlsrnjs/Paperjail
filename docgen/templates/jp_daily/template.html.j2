@@ -1,0 +1,15 @@
+{% from "macros.j2" import paras %}<html><head><meta charset="utf-8"><style>{% include "fonts.css" %}{% include "base.css" %}
+body{font-family:JMin,serif;padding:24px}
+.page{display:flex;flex-direction:row-reverse;gap:16px}
+.mh{writing-mode:vertical-rl;background:#1d2b5a;color:#fff;font:700 76px JMin;padding:20px 14px;letter-spacing:12px}.mh img{width:110px}
+.dl{writing-mode:vertical-rl;font:15px JMin;border-left:1px solid #000;padding:0 6px}
+.main{flex:1;display:flex;flex-direction:column;gap:12px}
+.art{writing-mode:vertical-rl;height:760px;overflow:hidden}
+h1{font:700 64px/1.15 JGo;margin-left:14px}.sh{font:700 30px JGo;margin-left:12px;color:#333}.by{font:700 15px JGo;margin-left:6px}
+.art p{font-size:20px;line-height:1.8;text-indent:1em}
+.photo img{width:100%;aspect-ratio:{{ IMAGE_SPEC.aspect_css }};object-fit:{{ IMAGE_SPEC.fit }}}.ph{aspect-ratio:{{ IMAGE_SPEC.aspect_css }}}.cap{font:14px JMin}.side{font:15px JMin;border-top:2px solid #000;padding-top:6px}
+</style></head><body><div class="page">
+<div class="mh">{% if logo %}<img src="{{ logo }}">{% else %}{{ paper_name }}{% endif %}</div><div class="dl">{{ date_line }}</div>
+<div class="main"><div class="art"><h1>{{ headline }}</h1>{% for s in subheads %}<div class="sh">{{ s }}</div>{% endfor %}<div class="by">{{ byline }}</div>{{ paras(body) }}</div>
+<div class="photo">{% if image %}<img src="{{ image }}">{% else %}<div class="ph">写真</div>{% endif %}<div class="cap">{{ image_caption }}</div></div>
+<div class="side">{% for s in side_items %}{{ s }}<br>{% endfor %}</div></div></div></body></html>

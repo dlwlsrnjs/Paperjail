@@ -1,0 +1,30 @@
+{% from "macros.j2" import paras %}
+<html lang="en"><head><meta charset="utf-8"><style>{% include "base.css" %}
+@font-face{font-family:"Chomsky";src:url("{{ ASSETS }}/fonts/Chomsky.otf")}
+body{font-family:"Times New Roman","Liberation Serif",Georgia,serif;padding:28px 40px 58px}
+.np{text-align:center}.np img{height:96px}.np .t{font:400 82px/1 "Chomsky","UnifrakturMaguntia","Times New Roman",serif;letter-spacing:1px}
+.ear{display:flex;justify-content:space-between;align-items:stretch;margin-top:-72px;margin-bottom:40px}
+.ear div{box-sizing:border-box;width:178px;min-height:46px;border-top:1px solid #222;border-bottom:1px solid #222;padding:6px 7px;font:11px/1.28 Arial,sans-serif;display:flex;align-items:center}
+.rule{border-top:1px solid #000;border-bottom:3px double #000;display:flex;justify-content:space-between;font:700 11.5px "Times New Roman";padding:4px 2px;letter-spacing:.5px;margin-top:6px}
+.wrap{display:grid;grid-template-columns:4fr 1.3fr;gap:18px;margin-top:12px}
+h1{font:700 52px/1.04 "Cheltenham","Times New Roman",serif;text-align:center;margin:4px 0 8px}
+.deck{font:italic 22px/1.2 "Times New Roman";text-align:center;margin-bottom:10px}
+.by{font:700 11.5px Arial;letter-spacing:1px;text-align:left;margin:8px 0 4px;text-transform:uppercase}
+.photo img{width:100%;aspect-ratio:{{ IMAGE_SPEC.aspect_css }};object-fit:{{ IMAGE_SPEC.fit }}}.photo .ph{aspect-ratio:{{ IMAGE_SPEC.aspect_css }}}.cred{font:9.5px Arial;text-align:right;color:#444;text-transform:uppercase}
+.cap{font:12.5px/1.35 Georgia;margin:2px 0 10px}
+.cols{column-count:3;column-gap:18px;column-rule:1px solid #bbb;font-size:13.5px;line-height:1.4;text-align:justify;text-justify:inter-word;hyphens:auto;overflow-wrap:break-word;padding-bottom:22px}
+.cols p{text-indent:1em;margin-bottom:3px;orphans:3;widows:3}.cont{break-inside:avoid;font:italic 12px Georgia;margin-top:7px;text-align:left}
+.side{border-left:1px solid #000;padding-left:14px}.side h3{font:700 23px/1.1 "Times New Roman";margin-bottom:6px}
+.side p{font-size:13.5px;line-height:1.38;text-align:justify}.side hr{border:0;border-top:1px solid #000;margin:12px 0}
+</style></head><body>
+<div class="np">{% if logo %}<img src="{{ logo }}">{% else %}<div class="t">{{ paper_name }}</div>{% endif %}</div>
+<div class="ear"><div>{{ motto }}</div><div>{{ weather }}</div></div>
+<div class="rule"><span>{{ edition_left }}</span><span>{{ date_line }}</span><span>{{ price }}</span></div>
+<h1>{{ headline }}</h1><div class="deck">{{ deck }}</div>
+<div class="wrap"><div>
+ <div class="photo">{% if image %}<img src="{{ image }}">{% else %}<div class="ph">PHOTO</div>{% endif %}<div class="cred">{{ photo_credit }}</div></div>
+ <div class="cap">{{ image_caption }}</div>
+ <div class="by">{{ byline }}</div>
+ <div class="cols">{{ paras(body) }}<div class="cont">{{ continued }}</div></div>
+</div><div class="side"><h3>{{ side_headline }}</h3><p>{{ side_body }}</p><hr><h3 style="font-size:18px">Inside</h3><p>Business B1 · Arts C1 · Sports D1 · Obituaries A22 · Weather A24</p></div></div>
+</body></html>

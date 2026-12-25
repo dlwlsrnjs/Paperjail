@@ -1,0 +1,12 @@
+\documentclass[]{interact}
+\usepackage{graphicx}
+\begin{document}
+\articletype{((( article_type|tex )))}
+\title{((( title|tex )))}
+\author{\name{((* for a in authors *))((( a.name|tex )))\textsuperscript{((( "abcdefgh"[loop.index0] )))}((* if loop.first *))\thanks{CONTACT ((( a.name|tex ))). Email: ((( a.email|tex )))}((* endif *))((* if not loop.last *)), ((* endif *))((* endfor *))}
+\affil{((* for a in authors *))\textsuperscript{((( "abcdefgh"[loop.index0] )))}((( a.affil|tex )))((* if not loop.last *)); ((* endif *))((* endfor *))}}
+\maketitle
+\begin{abstract}((( abstract|tex )))\end{abstract}
+\begin{keywords}((( keywords|map("tex")|join("; ") )))\end{keywords}
+((* include "sections.tex.j2" *))
+\end{document}

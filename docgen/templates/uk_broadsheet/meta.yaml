@@ -1,0 +1,17 @@
+name: UK broadsheet front page
+doc_type: news
+backend: html
+description: British quality broadsheet - centred serif nameplate, price in pounds, edition number, ruled columns, sober serif headline.
+keywords: [news, uk, britain, politics, economy, international, crime, society]
+page: {width: 1240}
+fields:
+  logo: {asset: true, default: null, desc: nameplate image; if empty the paper_name text is typeset}
+  paper_name: {type: str, default: "The Albion Courier"}
+  date_line: {type: str, default: "Wednesday 16 December 2026 · No. 59,812 · £3.20"}
+  headline: {type: str, default: "Chancellor faces revolt over spending plans"}
+  subheads: {type: "list[str]", default: ["Backbenchers warn of cuts to local services", "Treasury insists figures add up"]}
+  byline: {type: str, default: "By Harriet Cole, Political Editor"}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "MPs leave the Commons after Tuesday's heated debate"}
+  body: {type: "list[str]", default: ["The Chancellor is facing a growing revolt from her own backbenchers over plans to cut spending on local services.", "More than forty MPs have signed a letter demanding changes before the budget vote next month.", "Treasury officials said the plans were necessary to restore stability to public finances."]}
+  side_items: {type: "list[str]", default: ["Storm Ellen brings flooding to the north-west", "Inside: Opinion 18 · World 24 · Business 36 · Sport 54"]}

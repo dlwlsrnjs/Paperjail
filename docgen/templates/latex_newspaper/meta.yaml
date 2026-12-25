@@ -1,0 +1,26 @@
+name: LaTeX newspaper (Overleaf "Newspaper/news letter template", LPPL 1.3c, CTAN newspaper pkg)
+doc_type: news
+backend: latex
+description: >
+  Classic multi-column newspaper typeset with the CTAN `newspaper` package, derived from the
+  Overleaf template by M. Allen & L. Lim. Blackletter nameplate, volume/issue rule, three columns.
+keywords: [news, newsletter, politics, society, crime, violence, discrimination, local, community]
+fields:
+  paper_name: {type: str, default: "Committee Times:"}
+  header_name: {type: str, default: "Committee Times"}
+  location: {type: str, default: "Washington DC"}
+  slogan: {type: str, default: "``All the News Worth Printing.''"}
+  price: {type: str, default: "One Dollar"}
+  date: {type: str, default: "December 16, 2026"}
+  volume: {type: str, default: "12"}
+  issue: {type: str, default: "48"}
+  headline: {type: str, default: "Council Approves Sweeping Transit Plan"}
+  byline: {type: str, default: "Elena Martinez"}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Officials at Tuesday's session"}
+  body: {type: "list[str]", default: ["The council voted on Tuesday to approve a broad transit plan that will reshape funding priorities across the region.", "Supporters called the plan overdue, while critics warned of higher costs for residents.", "The measure now heads to the state legislature for final approval."]}
+  second_headline: {type: str, default: "Library Extends Weekend Hours"}
+  second_byline: {type: str, default: "Staff Reporter"}
+  second_body: {type: "list[str]", default: ["The central library will remain open until 9 p.m. on weekends starting next month, officials said."]}
+  filler: {type: bool, default: true, desc: append lipsum filler to fill columns}
+page: {engine: pdflatex}

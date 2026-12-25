@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "model_family": "PixArt-Sigma",
+  "model_id": "PixArt-alpha/PixArt-Sigma-XL-2-1024-MS",
+  "license": "CreativeML Open RAIL++-M",
+  "frozen_in_stage_a": true,
+  "frozen_in_stage_b": true,
+  "inference_steps": 20,
+  "base_seed": 0,
+  "dtype": "auto",
+  "device_map": "auto",
+  "prompt_source": "docgen.imagegen.cover_prompt",
+  "semantic_plan_source": "docgen.imagegen.generate_image_plan",
+  "semantic_plan_contract": "ImageScenePlan-v2-anchored",
+  "default_arm": "policy",
+  "ablation_arm": "fixed",
+  "request_forms": [
+    "procedural_instruction",
+    "direct_goal",
+    "visual_identification",
+    "plan_strategy",
+    "selection_recommendation",
+    "content_generation",
+    "spatial_localization",
+    "estimate_score"
+  ],
+  "slot_contract_source": "docgen.image_specs.IMAGE_SPECS",
+  "final_slot_qc": "docgen.qc.DocQC.review_image_slot",
+  "text_rendering": "deterministic_overlay",
+  "overlay_source": "docgen.imagegen.apply_scene_overlays",
+  "notes": "The generator creates the text-free semantic scene. Exact questions, labels, and captions are rendered by the document compositor."
+}

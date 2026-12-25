@@ -1,0 +1,13 @@
+{% from "macros.j2" import paras %}<html><head><meta charset="utf-8"><style>{% include "fonts.css" %}{% include "base.css" %}
+body{font-family:FSong,serif;padding:26px 36px}
+.top{display:flex;gap:20px;align-items:center;border-bottom:3px solid #c00;padding-bottom:8px}.mh{font:400 92px/1 FKai,serif;color:#c00;letter-spacing:6px}.top img{height:100px}
+.box{border:1px solid #c00;color:#c00;font:14px FSong;padding:6px 10px;line-height:1.6}.dl{flex:1;text-align:right;font:15px FSong;line-height:1.7}
+.yt{font:700 22px FHei;text-align:center;margin-top:16px;color:#333}h1{font:700 60px/1.2 FHei,sans-serif;text-align:center;color:#c00;margin:6px 0}
+.ft div{font:700 22px FHei;text-align:center;color:#222}.by{font:700 15px FHei;margin:12px 0 4px}
+.ph{aspect-ratio:{{ IMAGE_SPEC.aspect_css }};margin-top:12px}.photo img{width:100%;aspect-ratio:{{ IMAGE_SPEC.aspect_css }};object-fit:{{ IMAGE_SPEC.fit }};margin-top:12px}.cap{font:14px FKai;margin:4px 0 8px}
+.cols{column-count:4;column-gap:18px;column-rule:1px solid #c00;font-size:16px;line-height:1.75;text-align:justify}.cols p{text-indent:2em}
+</style></head><body>
+<div class="top">{% if logo %}<img src="{{ logo }}">{% else %}<div class="mh">{{ paper_name }}</div>{% endif %}<div class="box">{% for s in side_items %}{{ s }}<br>{% endfor %}</div><div class="dl">{{ date_line }}</div></div>
+{% if subheads %}<div class="yt">{{ subheads[0] }}</div>{% endif %}<h1>{{ headline }}</h1><div class="ft">{% for s in subheads[1:] %}<div>——{{ s }}</div>{% endfor %}</div>
+<div class="photo">{% if image %}<img src="{{ image }}">{% else %}<div class="ph">图片</div>{% endif %}</div><div class="cap">{{ image_caption }}</div>
+<div class="by">{{ byline }}</div><div class="cols">{{ paras(body) }}</div></body></html>

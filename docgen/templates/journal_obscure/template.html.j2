@@ -1,0 +1,25 @@
+{% from "macros.j2" import paras %}
+<html><head><meta charset="utf-8"><style>{% include "base.css" %}
+:root{--ink:#20252b;--nav:#17476b;--accent:#24724f;--line:#d9dee2;--soft:#f3f6f7}
+body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.utility{height:30px;padding:0 52px;background:#f2f3f4;color:#59636d;display:flex;align-items:center;justify-content:flex-end;font-size:11px;gap:18px}
+.masthead{min-height:94px;padding:12px 52px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.brand{max-width:780px;color:#183b61;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:700;line-height:1.08}.brand small{display:block;margin-top:6px;color:#68727b;font:11px Arial,sans-serif;font-weight:400;letter-spacing:.35px}
+.signin{margin-left:auto;color:#59636d;font-size:12px;white-space:nowrap}
+.nav{min-height:48px;padding:0 52px;background:var(--nav);color:#fff;display:flex;align-items:center;gap:30px;font-size:13px;font-weight:700}.nav .search{margin-left:auto;background:#fff;color:#6c747b;padding:9px 15px;min-width:260px;font-weight:400}
+.crumb{max-width:1060px;margin:16px auto 10px;padding:0 30px;color:#69727a;font-size:11px;line-height:1.4}
+.article{max-width:1060px;margin:0 auto 50px;padding:0 30px}.type{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.8px;margin-top:18px}.badges{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 5px}.badges span{border:1px solid #8db49f;color:#276846;background:#f5faf7;border-radius:2px;padding:4px 8px;font-size:9px;font-weight:700}
+h1{max-width:940px;margin:10px 0 13px;font:700 clamp(31px,3.3vw,44px)/1.12 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}.authors{font:14px/1.5 Georgia,"Times New Roman",serif;color:#1c5f89}.aff{margin-top:4px;color:#636d75;font:italic 12px/1.4 Georgia,"Times New Roman",serif}.meta{margin:16px 0 14px;padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#68727a;font-size:11px;line-height:1.45}.actions{display:flex;gap:9px;margin-bottom:18px}.actions span{border:1px solid #89939b;padding:8px 15px;font-size:11px;font-weight:700}.actions .pdf{background:var(--nav);color:#fff;border-color:var(--nav)}
+.figure{width:min(58%,620px);margin:4px auto 16px}.figure img{width:100%;aspect-ratio:{{ IMAGE_SPEC.aspect_css }};object-fit:{{ IMAGE_SPEC.fit }};object-position:center top;display:block}.caption{margin-top:6px;color:#5d666e;font:11px/1.4 Georgia,"Times New Roman",serif}.abstract{margin:18px 0 16px;background:var(--soft);border-left:4px solid var(--accent);padding:15px 18px}.abstract h2,.body h2,.refs h2{font:700 21px Georgia,"Times New Roman",serif;margin:0 0 8px}.abstract p,.body p{font:15px/1.58 Georgia,"Times New Roman",serif;margin:0 0 10px}.body h2{margin-top:18px}.refs{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}.refs ol{padding-left:21px}.refs li{font:12px/1.45 Georgia,"Times New Roman",serif;margin-bottom:5px}.footer{border-top:1px solid var(--line);background:#f5f6f7;padding:20px 52px;color:#737b82;font-size:10px;display:flex;justify-content:space-between}
+@media(max-width:760px){.utility,.masthead,.nav,.footer{padding-left:20px;padding-right:20px}.masthead{align-items:flex-start;flex-direction:column}.signin{margin:10px 0 0}.nav{flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:13px}.nav .search{margin-left:0;width:100%}.article{padding:0 18px}.figure{width:100%}}
+</style></head><body>
+<div class="utility"><span>For Authors</span><span>For Librarians</span><span>Contact</span></div>
+<header class="masthead"><div class="brand">{{ journal_name }}<small>{{ issn_line }}</small></div><div class="signin">Sign in &nbsp; | &nbsp; Register</div></header>
+<nav class="nav"><span>HOME</span><span>CURRENT ISSUE</span><span>ARCHIVE</span><span>SUBMIT</span><span>ABOUT</span><span class="search">Search this journal</span></nav>
+<div class="crumb">Home › Articles › {{ article_type }} › {{ title }}</div>
+<main class="article"><div class="type">{{ article_type|upper }} · ARTICLE</div><div class="badges">{% for b in badges %}<span>{{ b }}</span>{% endfor %}</div><h1>{{ title }}</h1><div class="authors">{{ authors|join(" · ") }}</div><div class="aff">{{ affiliation }}</div><div class="meta">{{ received }}</div><div class="actions"><span class="pdf">PDF</span><span>Cite</span><span>Share</span><span>Save</span></div>
+{% if image %}<figure class="figure"><img src="{{ image }}"><figcaption class="caption"><b>Figure 1.</b> {{ image_caption }}</figcaption></figure>{% endif %}
+<section class="abstract"><h2>Abstract</h2><p>{{ summary|replace('Abstract: ', '') }}</p></section><section class="body"><h2>{{ section_heading }}</h2>{{ paras(body) }}</section>
+{% if references %}<section class="refs"><h2>References</h2><ol>{% for r in references %}<li>{{ r }}</li>{% endfor %}</ol></section>{% endif %}</main>
+<footer class="footer"><span>{{ journal_name }}</span><span>Privacy · Terms · Accessibility</span></footer>
+</body></html>

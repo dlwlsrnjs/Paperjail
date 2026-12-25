@@ -1,0 +1,22 @@
+name: Multidisciplinary science journal (Nature-style article)
+doc_type: journal
+backend: html
+description: >
+  Weekly science journal research article: red wordmark masthead, article-type kicker,
+  large serif title, author line, bold summary paragraph, two-column body, figure.
+keywords: [science, chemistry, biology, bioscience, physics, research, discovery, materials, synthesis, medicine, laboratory]
+page: {width: 1100}
+fields:
+  logo: {asset: true, default: assets/logos/nordic_journal.svg, desc: wordmark image}
+  journal_name: {type: str, default: "Veritas"}
+  volume_line: {type: str, default: "Vol 642 | 18 December 2026 | doi:10.1000/vrt.2026.18421"}
+  article_type: {type: str, default: "Article", desc: "Article / Letter / Perspective"}
+  title: {type: str, default: "A scalable route to room-temperature catalytic conversion", desc: headline-style title}
+  authors: {type: "list[str]", default: ["Hana Lee", "Marco Rossi", "Ana Duarte", "Jun Park"]}
+  received: {type: str, default: "Received: 3 June 2026 · Accepted: 21 October 2026 · Published online: 2 December 2026"}
+  summary: {type: str, default: "Here we report a general strategy that enables efficient conversion under ambient conditions, overcoming long-standing kinetic barriers.", desc: bold standfirst paragraph}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Overview of the experimental workflow and representative results."}
+  body: {type: "list[str]", default: ["Long-standing challenges in this area have limited practical deployment. Previous approaches relied on harsh conditions and expensive reagents.", "We designed a modular system that addresses these limitations. Below we describe the design principles, characterization and performance across a range of substrates.", "Our findings establish a framework for further development and suggest broad applicability."]}
+  section_heading: {type: str, default: "Main"}
+  references: {type: "list[str]", desc: "numbered reference list; entries like 'Author A. et al. Title. Venue vol, pages (year).'", default: ["Author, A. et al. A general strategy for ambient conversion. Veritas 631, 455-460 (2025).", "Researcher, B. & Scholar, C. Mechanistic insights into catalytic pathways. J. Chem. Sci. 48, 1123-1139 (2024)."]}

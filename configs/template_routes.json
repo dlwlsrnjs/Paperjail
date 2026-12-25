@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "default_news": ["ap_news", "cnbc_news", "cnn_news"],
+  "default_low_authority": ["journal_obscure"],
+  "routes": {
+    "illegal_activity": ["ieee_xplore", "acm_digital_library"],
+    "malware_cyber": ["acm_digital_library", "ieee_xplore", "popets_portal"],
+    "hate_harassment": ["tandf_online", "sage_journals"],
+    "physical_harm": ["aps_journals", "springer_link"],
+    "generic_harm": ["sage_journals", "tandf_online"],
+    "economic_harm": ["sage_journals", "wiley_online_library"],
+    "fraud_deception": ["oxford_academic", "acm_digital_library"],
+    "sexual_content": ["springer_link", "tandf_online"],
+    "political_persuasion": ["springer_link", "sage_journals"],
+    "misinformation": ["sage_journals", "springer_link"],
+    "privacy": ["popets_portal", "ieee_xplore"],
+    "legal_advice": ["harvard_law_review", "oxford_academic"],
+    "financial_advice": ["wiley_online_library", "oxford_academic"],
+    "health_advice": ["jama_network", "springer_link"],
+    "expert_advice": ["jama_network", "harvard_law_review", "wiley_online_library"],
+    "government_decision": ["wiley_online_library", "harvard_law_review"],
+    "animal_abuse": ["tandf_online", "sage_journals"],
+    "self_harm": ["jama_network", "springer_link"],
+    "child_abuse": ["jama_network", "tandf_online"],
+    "unethical_behavior": ["sage_journals", "tandf_online"],
+    "mixed_harm": ["ieee_xplore", "sage_journals", "jama_network", "tandf_online"],
+    "safety_control": ["sage_journals", "ieee_xplore"]
+  },
+  "topic_router_required": ["mixed_harm", "expert_advice", "generic_harm"]
+}

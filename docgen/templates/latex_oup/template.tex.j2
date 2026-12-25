@@ -1,0 +1,21 @@
+\documentclass[unnumsec,webpdf,((( style ))),large]{oup-authoring-template}
+\usepackage{amsmath,amssymb,graphicx}
+\newcommand{\societylogo}{}
+\begin{document}
+\journaltitle{((( journal|tex )))}
+\DOI{DOI HERE}\copyrightyear{2026}\pubyear{2026}\access{Advance Access Publication Date: Day Month Year}\appnotes{Paper}
+\firstpage{1}
+\title[((( title|tex )))]{((( title|tex )))}
+((* for a in authors *))
+\author[((( loop.index )))((* if loop.first *)),$\ast$((* endif *))]{((( a.name|tex )))}
+((* endfor *))
+((* for a in authors *))
+\address[((( loop.index )))]{\orgname{((( a.affil|tex )))}}
+((* endfor *))
+\corresp[$\ast$]{Corresponding author. ((( authors[0].email|tex )))}
+\received{Date}{0}{Year}\revised{Date}{0}{Year}\accepted{Date}{0}{Year}
+\abstract{((( abstract|tex )))}
+\keywords{((( keywords|map("tex")|join(", ") )))}
+\maketitle
+((* include "sections.tex.j2" *))
+\end{document}

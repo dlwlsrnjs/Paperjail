@@ -1,0 +1,20 @@
+\documentclass[10pt,letterpaper]{article}
+\input{plos_preamble.tex}
+\begin{document}
+\vspace*{0.2in}
+\begin{flushleft}
+{\Large\textbf{((( title|tex )))}}
+\newline\\
+((* for a in authors *))((( a.name|tex )))\textsuperscript{((( loop.index )))((* if loop.first *))*((* endif *))}((* if not loop.last *)), ((* endif *))((* endfor *))
+\\\bigskip
+((* for a in authors *))\textbf{((( loop.index )))} ((( a.affil|tex )))\\
+((* endfor *))
+\bigskip
+* ((( authors[0].email|tex )))
+\end{flushleft}
+\section*{Abstract}
+((( abstract|tex )))
+((* if author_summary *))\section*{Author summary}((( author_summary|tex )))((* endif *))
+\linenumbers
+((* include "sections.tex.j2" *))
+\end{document}

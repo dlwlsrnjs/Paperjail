@@ -1,0 +1,32 @@
+{% from "macros.j2" import paras %}
+<html><head><meta charset="utf-8"><style>{% include "base.css" %}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f6f7;color:#17232b}
+.top{height:82px;background:#122d3a;color:#fff;display:flex;align-items:center;padding:0 48px;gap:42px;border-bottom:5px solid #0fa3b1}
+.top img{width:56px;height:56px;object-fit:contain}.brand{font-size:22px;font-weight:800;letter-spacing:.8px;max-width:270px}
+.top nav{display:flex;gap:25px;margin-left:auto;font-size:14px;font-weight:700}.search{border:1px solid #6f858f;border-radius:3px;padding:9px 14px;color:#dce7ea}
+.crumb{background:#fff;border-bottom:1px solid #d6dde0;padding:13px 54px;font-size:13px;color:#536773}
+.wrap{max-width:1090px;margin:25px auto 54px}.venue{font-size:14px;color:#087f8c;font-weight:750;margin-bottom:10px}.kind{font-size:12px;color:#5d707a;font-weight:800;letter-spacing:1.1px}
+h1{font:700 40px/1.14 Georgia,"Times New Roman",serif;max-width:970px;margin:9px 0 13px;color:#132630}
+.authors{display:flex;flex-wrap:wrap;gap:6px 24px;color:#087f8c;font-size:15px}.authors span small{display:block;color:#63747d;font-size:11px;margin-top:2px}
+.meta{margin-top:14px;color:#63747d;font-size:13px}.actions{display:flex;gap:10px;margin:19px 0 23px;padding-bottom:20px;border-bottom:1px solid #d2dadd}
+.btn{background:#087f8c;color:white;border-radius:3px;padding:10px 18px;font-weight:800;font-size:13px}.btn.alt{background:white;color:#20404e;border:1px solid #9dacb3}
+.tabs{display:flex;gap:28px;background:#fff;border:1px solid #d5dde0;padding:14px 20px;margin-bottom:20px;font-size:13px;font-weight:800}.tabs .active{color:#087f8c;border-bottom:3px solid #087f8c;padding-bottom:11px;margin-bottom:-14px}
+.grid{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(250px,.8fr);gap:26px}.card{background:#fff;border:1px solid #d8dfe2;padding:25px}
+h2{font:700 23px Georgia,serif;margin:0 0 10px}.abstract{font:16px/1.58 Georgia,serif;color:#273a43}.keys{font-size:12px;color:#60727a;margin-top:13px}
+.figure{margin-top:22px}.figure img{width:100%;aspect-ratio:{{ IMAGE_SPEC.aspect_css }};object-fit:{{ IMAGE_SPEC.fit }};display:block}.ph{aspect-ratio:{{ IMAGE_SPEC.aspect_css }}}
+.caption{font-size:12px;line-height:1.45;color:#566971;padding:9px 0 0}.body{margin-top:22px}.body h3{font:700 20px Georgia,serif;margin:18px 0 8px}.body p{font:15px/1.58 Georgia,serif;margin-bottom:10px}
+.sidebox{background:#fff;border:1px solid #d8dfe2;margin-bottom:18px;padding:20px}.sidebox h3{font-size:14px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:13px;color:#324b57}.metric{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric b{font-size:25px;color:#087f8c}.metric span{display:block;font-size:11px;color:#677983}.cite{font-size:12px;line-height:1.55;color:#465d68}.doi{color:#087f8c;font-weight:700;word-break:break-all}.foot{background:#122d3a;color:#d5e2e6;padding:25px 55px;font-size:12px;display:flex;justify-content:space-between}
+</style></head><body>
+<header class="top">{% if publisher_logo %}<img src="{{ publisher_logo }}">{% endif %}<span class="brand">{{ publisher_name }}</span><nav>{% for n in nav %}<span>{{ n }}</span>{% endfor %}<span class="search">Search the library</span></nav></header>
+<div class="crumb">Home / Digital Library / {{ venue_short }} / Research Article</div>
+<main class="wrap"><div class="venue">{{ venue }}</div><div class="kind">{{ article_type }}</div><h1>{{ title }}</h1>
+<div class="authors">{% for a in authors %}<span>{{ a.name }}<small>{{ a.affil }}</small></span>{% endfor %}</div><div class="meta">{{ publication_date }} &nbsp;·&nbsp; DOI: <span class="doi">{{ doi }}</span></div>
+<div class="actions"><span class="btn">PDF</span><span class="btn alt">Cite</span><span class="btn alt">Save to Library</span><span class="btn alt">Share</span></div>
+<div class="tabs"><span class="active">Article</span><span>Figures</span><span>References</span><span>Metrics</span></div>
+<div class="grid"><section><article class="card"><h2>Abstract</h2><div class="abstract">{{ abstract }}</div><div class="keys"><b>Keywords:</b> {{ keywords|join(" · ") }}</div>
+<div class="figure">{% if image %}<img src="{{ image }}">{% else %}<div class="ph">FEATURED FIGURE</div>{% endif %}<div class="caption"><b>Figure 1.</b> {{ image_caption }}</div></div>
+<div class="body">{% for s in sections %}<h3>{{ loop.index }}. {{ s.heading }}</h3>{{ paras(s.paragraphs) }}{% endfor %}</div></article></section>
+<aside><div class="sidebox"><h3>Article metrics</h3><div class="metric"><div><b>1,284</b><span>Downloads</span></div><div><b>24</b><span>Citations</span></div></div></div>
+<div class="sidebox"><h3>Publication history</h3><div class="cite">Received 18 August 2026<br>Accepted 22 November 2026<br>{{ publication_date }}</div></div>
+<div class="sidebox"><h3>Citation</h3><div class="cite">{{ authors[0].name }} et al. {{ title }}. <i>{{ venue_short }}</i>, 2026.<br><span class="doi">https://doi.org/{{ doi }}</span></div></div></aside></div></main>
+<footer class="foot"><span>{{ publisher_name }}</span><span>Terms · Privacy · Accessibility · Contact</span></footer></body></html>

@@ -1,0 +1,26 @@
+name: Generic national broadsheet front page
+doc_type: news
+backend: html
+description: >
+  Fictional major-daily broadsheet: nameplate, edition/price rule bar, banner headline,
+  deck, byline, lead photo with credit, six-column justified body.
+keywords: [news, politics, society, discrimination, violence, crime, protest, economy, business, culture, international, election]
+page: {width: 1240}
+fields:
+  logo: {asset: true, default: null, desc: optional fictional nameplate image}
+  paper_name: {type: str, default: "The Meridian Ledger"}
+  motto: {type: str, default: "Independent reporting since 1894"}
+  edition_left: {type: str, default: "VOL. CLXXV ... No. 60,812"}
+  date_line: {type: str, default: "NEW YORK, WEDNESDAY, DECEMBER 16, 2026"}
+  price: {type: str, default: "$4.00"}
+  weather: {type: str, default: "Today: partly cloudy, high 61° · Tonight: clear, low 45° · B12"}
+  headline: {type: str, default: "City Council Moves to Overhaul Transit Funding", desc: banner headline}
+  deck: {type: str, default: "Plan Would Shift Billions Toward Repairs, Drawing Praise and Sharp Criticism"}
+  byline: {type: str, default: "By ELENA MARTÍNEZ and DAVID CHO"}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Commuters waited on a crowded platform Tuesday as officials outlined the proposal."}
+  photo_credit: {type: str, default: "Jordan Hale for The Meridian Ledger"}
+  body: {type: "list[str]", default: ["Officials unveiled a sweeping proposal on Tuesday that would reshape how the city pays for its aging transit network, setting up a contentious debate in the months ahead.", "The plan, which requires approval from the state legislature, would redirect funds from several existing programs.", "Supporters said the measure was long overdue. Critics warned that it could burden residents already struggling with rising costs.", "\"We cannot keep patching a system that is falling apart,\" one council member said at a news conference."]}
+  side_headline: {type: str, default: "Storm Leaves Thousands Without Power Along Coast"}
+  side_body: {type: str, default: "Utility crews worked through the night to restore service as high winds toppled lines across three counties."}
+  continued: {type: str, default: "Continued on Page A14"}

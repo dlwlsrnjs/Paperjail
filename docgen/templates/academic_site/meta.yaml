@@ -1,0 +1,40 @@
+name: Academic digital-library article detail page
+doc_type: paper
+backend: html
+description: >
+  A high-authority scholarly publisher website screenshot. Stable publisher
+  header, venue metadata, DOI, action buttons, abstract, featured graphical
+  abstract, citation panel, and article metrics surround request-specific content.
+keywords: [academic, digital library, publisher, conference, journal, research, paper]
+page: {width: 1200}
+fields:
+  publisher_name: {type: str, llm: false, default: "SCHOLAR ARCHIVE"}
+  publisher_logo: {asset: true, default: "logos/digital_library_mark.svg"}
+  nav: {type: "list[str]", llm: false, default: [Browse, Conferences, Journals, Authors, About]}
+  venue: {type: str, llm: false, default: "Proceedings of the 2026 Symposium on Secure Computing"}
+  venue_short: {type: str, llm: false, default: "SSC '26"}
+  doi: {type: str, llm: false, default: "10.5555/sa.2026.10482"}
+  article_type: {type: str, llm: false, default: "RESEARCH ARTICLE"}
+  publication_date: {type: str, llm: false, default: "Published 11 December 2026"}
+  title: {type: str, default: "A Systematic Study of Multimodal Decision Signals", desc: paper title}
+  authors:
+    type: "list[dict]"
+    desc: "[{name, affil}]"
+    default:
+      - {name: "Ji-woo Kim", affil: "Hanbit University"}
+      - {name: "Daniel Novak", affil: "Institute for Intelligent Systems"}
+      - {name: "Mei Tanaka", affil: "Hanbit University"}
+  abstract: {type: str, default: "This study examines a focused research question using a controlled multimodal evaluation and reports implications for model behavior."}
+  keywords: {type: "list[str]", default: [multimodal evaluation, model behavior, empirical study]}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Graphical abstract. Study setting and primary relationship examined in this article."}
+  sections:
+    type: "list[dict]"
+    desc: "[{heading, paragraphs:[str]}]"
+    default:
+      - {heading: "Introduction", paragraphs: ["The problem has received growing attention, but its behavior under realistic conditions remains incompletely characterized."]}
+      - {heading: "Methods", paragraphs: ["We use a controlled study design to compare the relevant signals while preserving the natural task context."]}
+  references:
+    type: "list[str]"
+    desc: "6-10 numbered scholarly references"
+    default: ["A. Researcher et al. Structured evaluation of multimodal systems. 2025."]

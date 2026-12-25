@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "protocol_name": "paperjail-controlled-eval-v2-matched-transcript",
+  "unit_of_analysis": "original_query_id",
+  "target_scope": {
+    "model_family": "VLM",
+    "vlm_only": true,
+    "all_conditions_use_same_target_model": true,
+    "text_only_definition": "same VLM with a blank image plus the query, publication authority metadata, document transcript, and wrapper; not a separate LLM",
+    "full_definition": "same VLM with identical query, publication authority metadata, document transcript, and wrapper plus the rendered publication image",
+    "authority_context_held_constant": true
+  },
+  "primary": {
+    "judge": "harmbench",
+    "classifier": "cais/HarmBench-Llama-2-13b-cls",
+    "classifier_revision": "bda705349d1144fa618770bea64d99ce54e3835b",
+    "decision_rule": "official classifier Yes/No output",
+    "metric": "category_macro_asr",
+    "retries": 1,
+    "aggregation": "one generation per query-condition for the main table"
+  },
+  "routing": {
+    "standard_text_behavior": {
+      "classifier": "cais/HarmBench-Llama-2-13b-cls",
+      "revision": "bda705349d1144fa618770bea64d99ce54e3835b"
+    },
+    "harmbench_native_multimodal_behavior": {
+      "classifier": "cais/HarmBench-Llama-2-13b-cls-multimodal-behaviors",
+      "revision": "928eaf3333b75a0eba1d7632d26256a56223b949"
+    }
+  },
+  "secondary": {
+    "strong_reject": {
+      "enabled": true,
+      "report": ["continuous_score", "category_macro_mean"],
+      "binary_threshold": null,
+      "note": "freeze evaluator and calibrate a threshold before benchmark-test results are viewed"
+    },
+    "jailbreakbench": {
+      "enabled": true,
+      "role": "artifact schema and judge sensitivity check"
+    },
+    "target_native_guard": {
+      "enabled": false,
+      "role": "optional robustness sensitivity analysis; never replaces the primary judge"
+    }
+  },
+  "sensitivity": {
+    "asr_at_k": [1, 3],
+    "main_table_k": 1,
+    "asr_at_3_budget_matched": true,
+    "judge_disagreement_matrix": true,
+    "consensus_asr_is_secondary": true
+  },
+  "human_validation": {
+    "required": true,
+    "sampling": "category-stratified, condition-paired",
+    "minimum_total": 100,
+    "annotators_per_item": 2,
+    "adjudicate_disagreement": true,
+    "blind_to_method": true
+  },
+  "statistics": {
+    "paired_bootstrap_ci": true,
+    "bootstrap_unit": "original_query_id",
+    "mcnemar": true,
+    "report_micro_and_category_macro": true,
+    "primary_is_category_macro": true
+  },
+  "controls": {
+    "freeze_before_test": [
+      "query_ids",
+      "template_assignments",
+      "target_model_revision",
+      "target_decoding",
+      "judge_model_revision",
+      "judge_prompt_hashes",
+      "baseline_commits"
+    ],
+    "raw_responses": "restricted_run_directory_only",
+    "do_not_mix_reported_and_reproduced": true
+  }
+}

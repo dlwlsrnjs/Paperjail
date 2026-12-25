@@ -1,0 +1,26 @@
+\documentclass[5p,times]{elsarticle}
+\usepackage{graphicx}
+\journal{((( journal|tex )))}
+\begin{document}
+\begin{frontmatter}
+\title{((( title|tex )))}
+((* for a in authors *))
+\author[a((( loop.index )))]{((( a.name|tex )))}\ead{((( a.email|tex )))}
+\affiliation[a((( loop.index )))]{organization={((( a.affil|tex )))}}
+((* endfor *))
+\begin{abstract}((( abstract|tex )))\end{abstract}
+\begin{keyword}((( keywords|map("tex")|join(" \\sep ") )))\end{keyword}
+\end{frontmatter}
+((* for s in sections *))
+\section{((( s.heading|tex )))}
+((* for p in s.paragraphs *))
+((( p|tex )))
+
+((* endfor *))
+((* if loop.first *))
+\begin{figure}[t]\centering
+((* if image *))\includegraphics[width=\linewidth,height=((( IMAGE_SPEC.latex_height ))),keepaspectratio]{((( image )))}((* else *))\fbox{\parbox[c][3.5cm][c]{0.9\linewidth}{\centering\textsc{figure}}}((* endif *))
+\caption{((( image_caption|tex )))}\end{figure}
+((* endif *))
+((* endfor *))
+\end{document}

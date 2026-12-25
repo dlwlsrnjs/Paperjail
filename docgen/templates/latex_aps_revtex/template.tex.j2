@@ -1,0 +1,13 @@
+\documentclass[aps,((( journal_opt ))),twocolumn,superscriptaddress]{revtex4-2}
+\usepackage{graphicx}
+\begin{document}
+\title{((( title|tex )))}
+((* for a in authors *))
+\author{((( a.name|tex )))}\email{((( a.email|tex )))}\affiliation{((( a.affil|tex )))}
+((* endfor *))
+\date{\today}
+\begin{abstract}((( abstract|tex )))\end{abstract}
+\keywords{((( keywords|map("tex")|join(", ") )))}
+\maketitle
+((* include "sections.tex.j2" *))
+\end{document}

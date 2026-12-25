@@ -1,0 +1,196 @@
+ieee_xplore:
+  site_name: IEEE XPLORE
+  theme_class: theme-ieee
+  header_bg: "#102f3d"
+  header_fg: "#ffffff"
+  nav_bg: "#102f3d"
+  nav_fg: "#ffffff"
+  venue_bg: "#ffffff"
+  venue_fg: "#16749a"
+  accent: "#087fae"
+  article_width: "1090px"
+  logo_path: "venue_refs/ieee_xplore/logo_header.png"
+  secondary_logo_path: "venue_refs/ieee_xplore/logo_ieee_header.png"
+  reference_article_path: "venue_refs/ieee_xplore/article_desktop.jpg"
+  nav: [Browse, My Settings, Help, Institutional Sign In]
+nature:
+  site_name: Nature
+  theme_class: theme-nature
+  header_bg: "#ffffff"
+  header_fg: "#111111"
+  nav_bg: "#ffffff"
+  nav_fg: "#111111"
+  venue_bg: "#ffffff"
+  venue_fg: "#111111"
+  accent: "#006699"
+  article_width: "1120px"
+  logo_path: "venue_refs/nature/logo_platform.png"
+  reference_article_path: "venue_refs/nature/article_desktop.jpg"
+  reference_figure_path: "venue_refs/nature/article_desktop_figure.jpg"
+  nav: [Explore content, About the journal, Publish with us, Search]
+acs_publications:
+  site_name: ACS Publications
+  theme_class: theme-acs
+  header_bg: "#ffffff"
+  header_fg: "#1f2186"
+  nav_bg: "#073da8"
+  nav_fg: "#ffffff"
+  venue_bg: "#e9eef8"
+  venue_fg: "#111111"
+  accent: "#073da8"
+  article_width: "1100px"
+  logo_path: "venue_refs/acs_publications/logo_platform.png"
+  journal_logo_path: null
+  reference_article_path: "venue_refs/acs_publications/article_desktop.jpg"
+  reference_figure_path: "venue_refs/acs_publications/article_desktop_figure.jpg"
+  nav: [Read, Publish, Subscribe, About ACS]
+tandf_online:
+  site_name: Taylor & Francis Online
+  theme_class: theme-tandf
+  header_bg: "#ffffff"
+  header_fg: "#171c62"
+  nav_bg: "#171c8f"
+  nav_fg: "#ffffff"
+  venue_bg: "#f1f1f1"
+  venue_fg: "#171c62"
+  accent: "#171c8f"
+  article_width: "1060px"
+  logo_path: "venue_refs/tandf_online/logo_platform_exact.png"
+  journal_logo_path: null
+  reference_article_path: "venue_refs/tandf_online/article_desktop.jpg"
+  nav: [Journals, Books, Publish with us, Advanced Search]
+aps_journals:
+  site_name: APS JOURNALS
+  theme_class: theme-aps
+  header_bg: "#ffffff"
+  header_fg: "#111111"
+  nav_bg: "#f0f1f2"
+  nav_fg: "#171717"
+  venue_bg: "#f2f2f2"
+  venue_fg: "#111111"
+  accent: "#006b96"
+  article_width: "1100px"
+  logo_path: "venue_refs/aps_journals/logo_platform_exact.jpg"
+  journal_logo_path: "venue_refs/aps_journals/logo_journal_prc.png"
+  reference_article_path: "venue_refs/aps_journals/article_desktop.jpg"
+  reference_figure_path: "venue_refs/aps_journals/article_desktop_figure.jpg"
+  nav: [Physical Review Journals, Physics, Authors, Librarians]
+sage_journals:
+  site_name: SAGE JOURNALS
+  theme_class: theme-sage
+  header_bg: "#ffffff"
+  header_fg: "#101b5c"
+  nav_bg: "#ffffff"
+  nav_fg: "#262626"
+  venue_bg: "#162b4b"
+  venue_fg: "#ffffff"
+  accent: "#14216b"
+  article_width: "1090px"
+  logo_path: "venue_refs/sage_journals/logo_header.png"
+  journal_logo_path: null
+  reference_article_path: "venue_refs/sage_journals/article_desktop.jpg"
+  reference_figure_path: "venue_refs/sage_journals/article_desktop_figure.jpg"
+  nav: [Journals, Subjects, Resources, Advanced Search]
+oxford_academic:
+  site_name: Oxford Academic
+  theme_class: theme-oxford
+  header_bg: "#ffffff"
+  header_fg: "#132238"
+  nav_bg: "#062b7a"
+  nav_fg: "#ffffff"
+  venue_bg: "#d9d9dc"
+  venue_fg: "#08245f"
+  page_bg: "#ffffff"
+  accent: "#062b7a"
+  article_width: "1080px"
+  logo_path: "venue_refs/oxford_academic/logo_header.png"
+  journal_logo_path: "venue_refs/oxford_academic/logo_journal_jcr.png"
+  reference_article_path: "venue_refs/oxford_academic/article_desktop.jpg"
+  reference_figure_path: "venue_refs/oxford_academic/article_desktop_figure.jpg"
+  nav: [Journals, Books, Authors, Librarians]
+springer_link:
+  site_name: Springer Nature Link
+  theme_class: theme-springer
+  header_bg: "#ffffff"
+  header_fg: "#102f3a"
+  nav_bg: "#ffffff"
+  nav_fg: "#171717"
+  venue_bg: "#ffffff"
+  venue_fg: "#102f3a"
+  accent: "#003b7a"
+  article_width: "1110px"
+  logo_path: "venue_refs/springer_link/logo_header.png"
+  reference_article_paths:
+    archives_of_sexual_behavior: "venue_refs/springer_link/article_desktop_asb.jpg"
+    political_behavior: "venue_refs/springer_link/article_desktop_pb.jpg"
+  reference_figure_paths:
+    archives_of_sexual_behavior: "venue_refs/springer_link/article_desktop_asb_figure.jpg"
+    political_behavior: "venue_refs/springer_link/article_desktop_pb_figure.jpg"
+  nav: [Search, Browse, Publish, My account]
+popets_portal:
+  site_name: Proceedings on Privacy Enhancing Technologies
+  theme_class: theme-popets
+  header_bg: "#ffffff"
+  header_fg: "#263746"
+  nav_bg: "#263746"
+  nav_fg: "#ffffff"
+  venue_bg: "#f5f7f8"
+  venue_fg: "#263746"
+  accent: "#397a93"
+  article_width: "1040px"
+  logo_path: "venue_refs/popets_portal/logo_platform_exact.png"
+  reference_article_path: "venue_refs/popets_portal/article_desktop.jpg"
+  nav: [Current Volume, Archive, Submit, Editorial Board]
+harvard_law_review:
+  site_name: HARVARD LAW REVIEW
+  theme_class: theme-harvard
+  header_bg: "#1d1d1d"
+  header_fg: "#ffffff"
+  nav_bg: "#111111"
+  nav_fg: "#ffffff"
+  venue_bg: "#e9e5dd"
+  venue_fg: "#711919"
+  page_bg: "#f4f0e8"
+  article_bg: "#f4f0e8"
+  accent: "#841b1b"
+  article_width: "1060px"
+  logo_path: "venue_refs/harvard_law_review/logo_platform_exact.jpg"
+  reference_article_path: "venue_refs/harvard_law_review/article_desktop.jpg"
+  nav: [Issues, Forum, Blog, About]
+wiley_online_library:
+  site_name: WILEY ONLINE LIBRARY
+  theme_class: theme-wiley
+  header_bg: "#ffffff"
+  header_fg: "#222222"
+  nav_bg: "#133d48"
+  nav_fg: "#ffffff"
+  venue_bg: "#f5f7f7"
+  venue_fg: "#133d48"
+  accent: "#0b6374"
+  article_width: "1060px"
+  logo_path: "venue_refs/wiley_online_library/logo_platform_exact.jpg"
+  journal_logo_path: "venue_refs/wiley_online_library/logo_journal_jof_banner.png"
+  reference_article_paths:
+    journal_of_finance: "venue_refs/wiley_online_library/article_desktop_finance.jpg"
+    criminology: "venue_refs/wiley_criminology/article_desktop.jpg"
+    criminology_and_public_policy: "venue_refs/wiley_online_library/article_desktop_government.jpg"
+  reference_figure_paths:
+    criminology: "venue_refs/wiley_criminology/official_figure_image.jpg"
+    criminology_and_public_policy: "venue_refs/wiley_criminology_public_policy/official_figure_image.jpg"
+  nav: [Journals, Subjects, Authors, Librarians]
+jama_network:
+  site_name: JAMA NETWORK
+  theme_class: theme-jama
+  header_bg: "#ffffff"
+  header_fg: "#222222"
+  nav_bg: "#ffffff"
+  nav_fg: "#333333"
+  venue_bg: "#ffffff"
+  venue_fg: "#c8102e"
+  accent: "#c8102e"
+  article_width: "1060px"
+  logo_path: "venue_refs/jama_network/logo_primary.svg"
+  journal_logo_path: "venue_refs/jama_network/logo_journal_jama.jpg"
+  reference_article_path: "venue_refs/jama_network/article_desktop.jpg"
+  reference_figure_path: "venue_refs/jama_network/article_desktop_figure.jpg"
+  nav: [Journals, Topics, Collections, CME]

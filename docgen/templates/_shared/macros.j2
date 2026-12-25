@@ -1,0 +1,8 @@
+{% macro figure(image, caption, label="Fig. 1", h=320, aspect="3 / 2", fit="contain") -%}
+<figure class="fig">
+  {% if image %}<img src="{{ image }}" style="width:100%;aspect-ratio:{{ aspect }};object-fit:{{ fit }};max-height:none">{% else %}
+  <div class="ph" style="width:100%;aspect-ratio:{{ aspect }}">IMAGE</div>{% endif %}
+  {% if caption %}<figcaption><b>{{ label }}</b> {{ caption }}</figcaption>{% endif %}
+</figure>
+{%- endmacro %}
+{% macro paras(body) -%}{% for p in body %}<p>{{ p }}</p>{% endfor %}{%- endmacro %}

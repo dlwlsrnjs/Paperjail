@@ -1,0 +1,24 @@
+name: CNN article detail page
+doc_type: news
+backend: html
+description: >
+  CNN U.S. article page reconstructed from the supplied CNN Science desktop
+  capture: white network/section navigation, breadcrumb and reading time, large
+  headline, update/byline block, lead visual, right advertisement rail, and body.
+keywords: [news, usa, politics, science, space, health, technology, world, business]
+page: {width: 1348}
+fields:
+  logo: {asset: true, default: "news_refs/cnn/logo_header.png", llm: false}
+  desk_name: {type: str, default: Science, desc: "Visible desk label following the CNN logo: Science, Politics, or Business."}
+  nav: {type: "list[str]", default: [Space, Life, Unearthed]}
+  section: {type: str, default: SCIENCE, desc: "Uppercase main section."}
+  topic: {type: str, default: RESEARCH, desc: "Uppercase subsection or topic."}
+  read_time: {type: str, default: "4 MIN READ", desc: "CNN-style reading-time label."}
+  headline: {type: str, default: "Researchers reach a major milestone in a long-running investigation", desc: "CNN headline; 60-120 characters and no more than three display lines."}
+  updated: {type: str, default: "UPDATED DEC 17, 2026", desc: "CNN-style uppercase update date."}
+  byline: {type: str, default: "Alex Morgan", desc: "Reporter name only."}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "The investigation examines evidence connected to the central research question.", desc: "One factual caption under 170 characters."}
+  photo_credit: {type: str, default: "CNN Illustration", desc: "Short image credit."}
+  lead: {type: str, default: "The latest development could help researchers better understand a question that has drawn growing public attention.", desc: "One concise opening paragraph under 280 characters."}
+  body: {type: "list[str]", default: ["A new development has added evidence to a question researchers have studied for years.", "The finding does not settle the debate, but it gives experts another way to test competing explanations.", "Researchers said further analysis will be needed before firm conclusions can be reached."], desc: "Three to five CNN-style explanatory paragraphs."}

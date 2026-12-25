@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="66" viewBox="0 0 310 66">
+  <rect x="1" y="1" width="62" height="62" rx="5" fill="#087f8c"/>
+  <path d="M15 20h34M15 32h25M15 44h34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <text x="76" y="29" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#fff">SCS</text>
+  <text x="76" y="49" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" letter-spacing="1.2" fill="#c9eef1">DIGITAL LIBRARY</text>
+</svg>

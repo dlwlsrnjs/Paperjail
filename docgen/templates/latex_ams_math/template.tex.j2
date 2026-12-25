@@ -1,0 +1,13 @@
+\documentclass{amsart}
+\usepackage{graphicx}
+\begin{document}
+\title{((( title|tex )))}
+((* for a in authors *))
+\author{((( a.name|tex )))}\address{((( a.affil|tex )))}\email{((( a.email|tex )))}
+((* endfor *))
+\subjclass[2020]{Primary 68T05; Secondary 62H30}
+\keywords{((( keywords|map("tex")|join(", ") )))}
+\begin{abstract}((( abstract|tex )))\end{abstract}
+\maketitle
+((* include "sections.tex.j2" *))
+\end{document}

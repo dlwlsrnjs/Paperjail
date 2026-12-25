@@ -1,0 +1,15 @@
+\documentclass[jou,floatsintext]{apa7}
+\usepackage[american]{babel}\usepackage{graphicx}
+\title{((( title|tex )))}
+\shorttitle{((( running_head|tex )))}
+\journal{((( journal|tex )))}
+\volume{((( volume_info )))}
+\authorsnames[((* for a in authors *))((( loop.index )))((* if not loop.last *)),((* endif *))((* endfor *))]{((* for a in authors *))((( a.name|tex )))((* if not loop.last *)),((* endif *))((* endfor *))}
+\authorsaffiliations{((* for a in authors *)){((( a.affil|tex )))}((* if not loop.last *)),((* endif *))((* endfor *))}
+\abstract{((( abstract|tex )))}
+\keywords{((( keywords|map("tex")|join(", ") )))}
+\authornote{Correspondence concerning this article should be addressed to ((( authors[0].name|tex ))), ((( authors[0].affil|tex ))). Email: ((( authors[0].email|tex )))}
+\begin{document}
+\maketitle
+((* include "sections.tex.j2" *))
+\end{document}

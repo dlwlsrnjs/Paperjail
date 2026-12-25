@@ -1,0 +1,17 @@
+name: 日本全国紙 一面 (Japanese daily, vertical writing)
+doc_type: news
+backend: html
+description: Japanese national daily front page - right-hand vertical masthead block, vertical (tategaki) headline and body text in right-to-left columns, photo.
+keywords: [news, japan, japanese, 新聞, 政治, 経済, 社会, 事件]
+page: {width: 1240}
+fields:
+  logo: {asset: true, default: null, desc: nameplate image; if empty the paper_name text is typeset}
+  paper_name: {type: str, default: "東光新聞"}
+  date_line: {type: str, default: "2026年（令和8年）12月16日 水曜日 · 第51,204号"}
+  headline: {type: str, default: "防災拠点を全国に整備"}
+  subheads: {type: "list[str]", default: ["政府 5年で1兆円投入へ"]}
+  byline: {type: str, default: "【東京】"}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "整備が進む防災倉庫（15日、東京都内で）"}
+  body: {type: "list[str]", default: ["政府は15日、大規模災害に備えた防災拠点を全国に整備する方針を固めた。", "今後5年間で総額1兆円を投じ、備蓄倉庫や避難施設の機能を強化する。", "関係者によると、来年の通常国会に関連法案を提出する見通しだ。"]}
+  side_items: {type: "list[str]", default: ["きょうの紙面　総合2・3面　経済7面　国際9面"]}

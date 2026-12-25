@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="120" viewBox="0 0 900 120" role="img" aria-label="Open Research Archive">
+  <rect width="900" height="120" fill="white"/>
+  <g fill="#273746">
+    <rect x="16" y="18" width="84" height="84" rx="8"/>
+    <path d="M36 42h44v8H36zm0 16h44v8H36zm0 16h30v8H36z" fill="white"/>
+    <text x="122" y="76" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" letter-spacing="1">OPEN RESEARCH ARCHIVE</text>
+  </g>
+</svg>

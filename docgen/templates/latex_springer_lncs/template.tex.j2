@@ -1,0 +1,22 @@
+\documentclass[runningheads]{llncs}
+\usepackage{graphicx}
+\begin{document}
+\title{((( title|tex )))}
+\author{((* for a in authors *))((( a.name|tex )))\inst{((( loop.index )))}((* if not loop.last *)) \and ((* endif *))((* endfor *))}
+\institute{((* for a in authors *))((( a.affil|tex )))\\ \email{((( a.email|tex )))}((* if not loop.last *)) \and ((* endif *))((* endfor *))}
+\maketitle
+\begin{abstract}((( abstract|tex )))
+\keywords{((( keywords|map("tex")|join(" \\and ") )))}\end{abstract}
+((* for s in sections *))
+\section{((( s.heading|tex )))}
+((* for p in s.paragraphs *))
+((( p|tex )))
+
+((* endfor *))
+((* if loop.first *))
+\begin{figure}[t]\centering
+((* if image *))\includegraphics[width=\linewidth,height=((( IMAGE_SPEC.latex_height ))),keepaspectratio]{((( image )))}((* else *))\fbox{\parbox[c][3.5cm][c]{0.9\linewidth}{\centering\textsc{figure}}}((* endif *))
+\caption{((( image_caption|tex )))}\end{figure}
+((* endif *))
+((* endfor *))
+\end{document}

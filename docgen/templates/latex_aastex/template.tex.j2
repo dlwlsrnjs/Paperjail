@@ -1,0 +1,11 @@
+\documentclass[twocolumn]{aastex701}
+\usepackage{graphicx}
+\begin{document}
+\title{((( title|tex )))}
+((* for a in authors *))
+\author{((( a.name|tex )))}\affiliation{((( a.affil|tex )))}\email{((( a.email|tex )))}
+((* endfor *))
+\begin{abstract}((( abstract|tex )))\end{abstract}
+\keywords{((( keywords|map("tex")|join(" --- ") )))}
+((* include "sections.tex.j2" *))
+\end{document}

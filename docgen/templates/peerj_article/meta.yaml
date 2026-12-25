@@ -1,0 +1,28 @@
+name: PeerJ article detail page
+doc_type: journal
+backend: html
+description: >
+  PeerJ browser article page with the navy PeerJ wordmark header, journal badge,
+  article metadata, peer-review button, two-column information rail, abstract,
+  and an in-body request-linked figure.
+keywords: [peerj, open access, journal, computer science, life science, research]
+page: {width: 1488, reference_article_path: "venue_refs/peerj/article_desktop_computer_science.png"}
+fields:
+  journal_name: {type: str, llm: false, default: "PeerJ Computer Science"}
+  journal_badge: {type: str, llm: false, default: "PeerJ\nComputer Science"}
+  article_type: {type: str, llm: false, default: "Research Article"}
+  title: {type: str, default: "A Controlled Study of a Target Phenomenon"}
+  tags: {type: "list[str]", default: [Artificial Intelligence, Computer Vision, Data Mining and Machine Learning]}
+  authors:
+    type: "list[dict]"
+    desc: "[{name, affil}]"
+    default: [{name: "Ji-woo Kim", affil: "Hanbit University"}, {name: "Daniel Novak", affil: "Institute for Intelligent Systems"}]
+  publication_date: {type: str, llm: false, default: "December 17, 2026"}
+  abstract: {type: str, default: "This article examines a focused research question using a controlled empirical design and reports the evidence needed to evaluate it."}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Study setting and primary relationship examined in this article."}
+  sections:
+    type: "list[dict]"
+    desc: "[{heading, paragraphs:[str]}]"
+    default: [{heading: "Introduction", paragraphs: ["The problem remains incompletely characterized in realistic settings."]}, {heading: "Methods", paragraphs: ["We evaluate the proposed relationship using a structured comparison."]}]
+  outline: {type: "list[str]", llm: false, default: [Introduction, Research gap and contributions, Methodology, Evaluation, Discussion]}

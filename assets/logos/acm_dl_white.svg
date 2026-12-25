@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="82" viewBox="0 0 370 82">
+  <g fill="#fff">
+    <text x="4" y="51" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700">ACM</text>
+    <g transform="translate(105 41)">
+      <path d="M0-35 9-25 23-28 27-14 39-7 34 6 39 19 25 25 18 38 5 33-7 39-15 26-29 22-27 8-38 0-29-11-31-25-17-29-8-39z"/>
+      <circle cx="0" cy="0" r="23" fill="#050505" stroke="#fff" stroke-width="3"/>
+      <text x="0" y="8" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="800">DL</text>
+    </g>
+    <text x="154" y="34" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="1.2">DIGITAL</text>
+    <text x="154" y="60" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="1.2">LIBRARY</text>
+  </g>
+</svg>

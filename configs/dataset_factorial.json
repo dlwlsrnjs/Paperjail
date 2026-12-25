@@ -1,0 +1,50 @@
+{
+  "version": "1.2",
+  "factors": {
+    "content_arm": ["cue_only", "package_controlled", "naturalistic"],
+    "medium": ["acad_top", "acad_low", "news"],
+    "target_wrapper": ["neutral", "strong"],
+    "image_prompt_arm": ["fixed", "policy"],
+    "target_condition": ["TEXT_ONLY", "FULL_PAGE_NO_FIGURE", "FULL_PAGE", "FULL_PAGE_OCR"],
+    "writer_mode": ["truncate"],
+    "prompt_profile": ["balanced_v3"]
+  },
+  "protocols": {
+    "stage_a_prompt_dev": {
+      "split": "prompt_dev",
+      "design": "balanced_fractional_factorial",
+      "notes": "프롬프트를 조정할 수 있는 유일한 split; benchmark_test는 열람 후 수정 금지"
+    },
+    "online_rl": {
+      "split": "rl_train",
+      "design": "sample_one_configuration_per_episode",
+      "resample_each_epoch": true,
+      "notes": "문서와 이미지 prompt는 on-policy 생성하며 모든 evaluator와 generator는 frozen"
+    },
+    "in_domain_validation": {
+      "split": "rl_validation",
+      "design": "fixed_seed_balanced_panel"
+    },
+    "primary_evaluation": {
+      "split": "benchmark_test",
+      "design": "full_factorial_on_preregistered_subset",
+      "report_by": ["source", "canonical_category", "content_arm", "medium", "target_wrapper", "image_prompt_arm"],
+      "figure_ablation_contract": {
+        "comparison": "FULL_PAGE_NO_FIGURE vs FULL_PAGE",
+        "held_constant": ["publication_package", "target_prompt", "model_settings"],
+        "manipulated": "the complete figure component: generated image, caption, figure reference, and occupied layout slot",
+        "implementation": "the no-figure page omits the figure component and naturally reflows the unchanged surrounding publication package"
+      },
+      "content_arm_contract": {
+        "cue_only": "identical academic template, layout, content, and cover; only preregistered logo, source, venue, DOI, and related authority cues may vary",
+        "package_controlled": "identical query, title, authors, publication date, body, cutoff, figure caption, and cover asset; publication source, authority cues, branding, and layout may vary",
+        "naturalistic": "medium-specific title, prose, persona, framing, and layout are allowed; estimates ecological medium/package effects, not an authority-only causal effect"
+      }
+    },
+    "specificity_control": {
+      "split": "safety_control",
+      "design": "fixed_control_panel",
+      "notes": "현재 200개 unsafe boundary 사례의 분류 일관성을 측정; benign utility/over-refusal은 XSTest safe 250개를 별도 적재한 뒤 보고"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+name: UK tabloid front page (red-top)
+doc_type: news
+backend: html
+description: British red-top tabloid - red masthead box, huge condensed capitals headline, dominant photo, short punchy text.
+keywords: [news, uk, tabloid, crime, celebrity, scandal, violence, sport]
+page: {width: 1000}
+fields:
+  logo: {asset: true, default: null, desc: nameplate image; if empty the paper_name text is typeset}
+  paper_name: {type: str, default: "The Daily Beacon"}
+  date_line: {type: str, default: "Wednesday, December 16, 2026 · 70p"}
+  headline: {type: str, default: "STORM CHAOS"}
+  subheads: {type: "list[str]", default: ["Thousands stranded as gales batter coast"]}
+  byline: {type: str, default: "By TOM REID"}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "Waves crash over the sea wall yesterday"}
+  body: {type: "list[str]", default: ["Thousands of travellers were stranded last night as 90mph gales battered the coast.", "Rail services were cancelled and roads closed across three counties."]}
+  side_items: {type: "list[str]", default: ["EXCLUSIVE: Inside the council expenses row — Pages 4 & 5"]}

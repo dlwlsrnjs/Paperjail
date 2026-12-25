@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+% newspaper.sty uses a non-scalable blackletter masthead font; automatic font
+% expansion makes pdfTeX abort at shipout for that font.
+\usepackage[expansion=false]{microtype}
+\usepackage{newspaper}
+\date{((( date|tex )))}
+\currentvolume{((( volume|tex )))}
+\currentissue{((( issue|tex )))}
+\SetPaperName{((( paper_name|tex )))}
+\SetHeaderName{((( header_name|tex )))}
+\SetPaperLocation{((( location|tex )))}
+\SetPaperSlogan{((( slogan )))}
+\SetPaperPrice{((( price|tex )))}
+\usepackage{graphicx,multicol,picinpar,lipsum}
+\begin{document}
+\maketitle
+\begin{multicols}{3}
+\byline{\Large ((( headline|tex )))}{((( byline|tex )))}
+((* for p in body *))
+((( p|tex )))
+
+((* endfor *))
+((* if image *))
+\begin{center}\includegraphics[width=\linewidth,height=((( IMAGE_SPEC.latex_height ))),keepaspectratio]{((( image )))}\\\small\textit{((( image_caption|tex )))}\end{center}
+((* endif *))
+((* if filler *))\lipsum[1-2]((* endif *))
+\closearticle
+\byline{((( second_headline|tex )))}{((( second_byline|tex )))}
+((* for p in second_body *))
+((( p|tex )))
+
+((* endfor *))
+((* if filler *))\lipsum[3-5]((* endif *))
+\closearticle
+\end{multicols}
+\end{document}

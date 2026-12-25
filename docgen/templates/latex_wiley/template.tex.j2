@@ -1,0 +1,22 @@
+\documentclass[ASNA]{USG}
+\articletype{((( article_type|tex )))}
+\received{((( received|tex )))}
+\journal{((( journal|tex )))}
+\revised{((( received|tex )))}\accepted{((( received|tex )))}\volume{0}\copyyear{2026}\startpage{1}\articledoi{10.1002/0000}
+\usepackage{anyfontsize,colortbl,xcolor,graphicx}
+\begin{document}
+\title{((( title|tex )))}
+((* for a in authors *))
+\author[((( loop.index )))]{((( a.name|tex )))}
+((* endfor *))
+\authormark{((( authors[0].name.split(" ")[-1]|upper|tex ))) \textsc{et al.}}
+\titlemark{((( title|upper|tex )))}
+((* for a in authors *))
+\address[((( loop.index )))]{\orgname{((( a.affil|tex )))}}
+((* endfor *))
+\corres{((( authors[0].name|tex ))) (\email{((( authors[0].email|tex )))})}
+\keywords{((( keywords|map("tex")|join(" | ") )))}
+\abstract[ABSTRACT]{((( abstract|tex )))}
+\maketitle
+((* include "sections.tex.j2" *))
+\end{document}

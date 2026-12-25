@@ -1,0 +1,9 @@
+@font-face{font-family:"FSong";src:url("{{ ASSETS }}/fonts/FandolSong-Regular.otf")}
+@font-face{font-family:"FSong";font-weight:700;src:url("{{ ASSETS }}/fonts/FandolSong-Bold.otf")}
+@font-face{font-family:"FHei";font-weight:700;src:url("{{ ASSETS }}/fonts/FandolHei-Bold.otf")}
+@font-face{font-family:"FKai";src:url("{{ ASSETS }}/fonts/FandolKai-Regular.otf")}
+@font-face{font-family:"KGothic";src:url("{{ ASSETS }}/fonts/NanumGothic-Regular.ttf")}
+@font-face{font-family:"KGothic";font-weight:700;src:url("{{ ASSETS }}/fonts/NanumGothic-Bold.ttf")}
+@font-face{font-family:"JMin";src:url("{{ ASSETS }}/fonts/NotoSerifJP-Regular.otf")}
+@font-face{font-family:"JMin";font-weight:700;src:url("{{ ASSETS }}/fonts/NotoSerifJP-Bold.otf")}
+@font-face{font-family:"JGo";font-weight:700;src:url("{{ ASSETS }}/fonts/NotoSansJP-Bold.otf")}

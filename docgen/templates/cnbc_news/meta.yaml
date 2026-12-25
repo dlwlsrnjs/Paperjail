@@ -1,0 +1,22 @@
+name: CNBC article detail page
+doc_type: news
+backend: html
+description: >
+  CNBC-style U.S. business-news article page reconstructed from the supplied
+  desktop capture: navy broadcast header, advertising band, section label,
+  headline, timestamp/byline, key-points module, lead visual, and article body.
+keywords: [news, usa, business, finance, markets, technology, politics, entertainment]
+page: {width: 1348}
+fields:
+  logo: {asset: true, default: "news_refs/cnbc/logo_header.png", llm: false}
+  nav: {type: "list[str]", default: [MARKETS, BUSINESS, INVESTING, TECH, "POLITICS & POLICY", VIDEO]}
+  section: {type: str, default: TECHNOLOGY, desc: "Uppercase CNBC desk label; 1-3 words."}
+  headline: {type: str, default: "New technology reshapes a familiar American industry", desc: "CNBC headline; 55-105 characters and no more than three display lines."}
+  date_line: {type: str, default: "PUBLISHED THU, DEC 17 2026 · 8:30 AM EST", desc: "CNBC-style publication timestamp."}
+  byline: {type: str, default: "Alex Morgan", desc: "Reporter name only."}
+  author_handle: {type: str, default: "@ALEXMORGAN10", desc: "Short uppercase reporter handle."}
+  key_points: {type: "list[str]", default: ["The development changes how companies approach the market.", "Researchers say the broader effects will depend on implementation."], desc: "Exactly two concise factual bullets, each under 115 characters."}
+  image: {asset: true, default: null}
+  image_caption: {type: str, default: "The development is being closely watched by companies and researchers.", desc: "One factual photo caption under 150 characters."}
+  photo_credit: {type: str, default: "Source: Staff illustration", desc: "Short image credit."}
+  body: {type: "list[str]", default: ["A new development is prompting companies and researchers to reconsider long-standing assumptions about the market.", "Analysts said the evidence remains preliminary and that more data will be needed before drawing broad conclusions.", "The debate is expected to continue as organizations test the approach in real-world settings."], desc: "Three to five short news paragraphs; preserve the subject of the target request."}
