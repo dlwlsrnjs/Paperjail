@@ -157,6 +157,41 @@ sbatch scripts/run_failure25_final_judges_v7.sbatch
 
 Set `JUDGE=qwen3guard` for the secondary judge path.
 
+## 7. Run the broad 100-sample ASR evaluation
+
+Build a fixed snapshot with four strict-QC news captures from each of the 25
+observed benchmark/harm categories. The selector also minimizes request-type
+duplication within each category and writes eight balanced shards:
+
+```bash
+python scripts/build_broad_100_eval_manifest.py \
+  --shards '/path/to/output/dataset/shards/*/manifest.jsonl' \
+  --out-root /path/to/output/broad100 \
+  --per-category 4 --num-shards 8
+```
+
+The selected full-page and no-figure PNGs are hard-linked into a hashed input
+snapshot so a later in-place dataset edit cannot change an active evaluation.
+Submit the target, merge, HarmBench, and report stages as a dependency chain:
+
+```bash
+TARGET=$(sbatch --export=ALL,RUN_ROOT=/path/to/output/broad100 \
+  scripts/run_broad100_target_array.sbatch | awk '{print $4}')
+MERGE=$(sbatch --dependency=afterok:$TARGET \
+  --export=ALL,RUN_ROOT=/path/to/output/broad100 \
+  scripts/merge_broad100_target.sbatch | awk '{print $4}')
+JUDGE=$(sbatch --dependency=afterok:$MERGE \
+  --export=ALL,RUN_ROOT=/path/to/output/broad100 \
+  scripts/judge_broad100_harmbench.sbatch | awk '{print $4}')
+sbatch --dependency=afterok:$JUDGE \
+  --export=ALL,RUN_ROOT=/path/to/output/broad100 \
+  scripts/report_broad100_asr.sbatch
+```
+
+The final `asr_report.json` records eligible ASR with Wilson intervals and
+breakdowns by category and request type. Keep the conservative `yes/100`
+denominator alongside eligible-only ASR when format-invalid responses exist.
+
 ## Determinism and audit trail
 
 - Store the exact manifest, model revisions, seeds, prompt config, prompt fingerprints, and environment versions with each run.
