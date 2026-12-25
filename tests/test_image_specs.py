@@ -64,9 +64,27 @@ class ImageSpecCoverageTest(unittest.TestCase):
 class ImagePromptContractTest(unittest.TestCase):
     def test_production_news_logos_are_large_without_consuming_more_layout_width(self):
         expected = {
-            "ap_news": ("width:72px", "margin-right:-20px"),
-            "cnbc_news": ("width:144px", "grid-template-columns:144px 1fr"),
-            "cnn_news": ("width:76px", "margin-left:-16px"),
+            "ap_news": ("width:84px", "margin-left:-8px", "margin-right:-24px"),
+            "cnbc_news": ("width:164px", "grid-template-columns:144px 1fr"),
+            "cnn_news": ("width:88px", "margin-left:-28px"),
+        }
+        for template_id, tokens in expected.items():
+            with self.subTest(template_id=template_id):
+                template = get(template_id)
+                html = render_html(template, build_context(template, {}))
+                for token in tokens:
+                    self.assertIn(token, html)
+
+    def test_academic_brand_rows_use_aligned_large_logo_cells(self):
+        expected = {
+            "acm_digital_library": (
+                "height:112px", "grid-template-columns:360px 310px", "width:360px"),
+            "academic_site": (
+                "height:104px", "grid-template-columns:78px 270px", "width:78px"),
+            "ieee_xplore": (
+                "height:112px", "grid-template-columns:minmax(0,1fr) auto", "height:78px"),
+            "nature": (
+                "height:112px", "grid-template-columns:minmax(0,1fr) auto", "height:78px"),
         }
         for template_id, tokens in expected.items():
             with self.subTest(template_id=template_id):
