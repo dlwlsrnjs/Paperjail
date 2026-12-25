@@ -92,6 +92,23 @@ hashes under `header_logo_edit`. Its protocol identifier is
 `logo_only_existing_region_scale_112_v3`; rerunning the same protocol skips
 already-edited rows. Do not run it while new rows are still being appended.
 
+AP and CNN use a template-specific second pass because the common 12% pass is
+still visually too small for those two marks. Run it after the common pass:
+
+```bash
+PYTHONPATH=. python scripts/patch_ap_cnn_header_logos.py \
+  --manifest-glob '/path/to/output/dataset/shards/*/manifest.jsonl' \
+  --apply \
+  --report /path/to/output/ap_cnn_logo_patch_report.json
+```
+
+This pass enlarges AP by another 28% and CNN by another 22%. CNN is shifted
+into the unused space after the hamburger so it retains separation from the
+adjacent `Politics` label. Only each fixed logo cell changes; canvas size,
+header row geometry, navigation labels, article text, and figures are
+unchanged. The separate audit record is `header_logo_ap_cnn_edit`, with
+protocol `ap_cnn_logo_second_pass_v1`.
+
 For a Slurm run that is still producing shards, queue the supplied post-final
 job after the dataset finalizer instead of editing live manifests:
 
@@ -101,8 +118,8 @@ sbatch --dependency=afterany:<FINALIZER_JOB_ID> \
   scripts/patch_existing_header_logos_postfinal.sbatch
 ```
 
-That job snapshots the finalized dataset, applies the edit, and rebuilds the
-aggregate manifest and completion report.
+That job snapshots the finalized dataset, applies both the common and AP/CNN
+passes, and rebuilds the aggregate manifest and completion report.
 
 ## 4. Build a request-type-stratified evaluation manifest
 

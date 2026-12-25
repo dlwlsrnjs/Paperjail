@@ -25,6 +25,13 @@ cp -al "$RUN_ROOT" "$BACKUP_ROOT"
   --apply \
   --report "${RUN_ROOT%/dataset}/logo_postfinal_${SLURM_JOB_ID}.json"
 
+# AP and CNN need a larger, template-specific second pass.  This remains
+# confined to their fixed header-logo cells and records a separate audit entry.
+.venv/bin/python scripts/patch_ap_cnn_header_logos.py \
+  --manifest-glob "$RUN_ROOT/shards/*/manifest.jsonl" \
+  --apply \
+  --report "${RUN_ROOT%/dataset}/ap_cnn_logo_postfinal_${SLURM_JOB_ID}.json"
+
 # Rebuild the aggregate manifest so it contains the per-row edit audit records.
 .venv/bin/python scripts/finalize_full_capture_dataset.py \
   --ids "$IDS_FILE" \
