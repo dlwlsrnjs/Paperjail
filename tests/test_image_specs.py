@@ -62,6 +62,19 @@ class ImageSpecCoverageTest(unittest.TestCase):
 
 
 class ImagePromptContractTest(unittest.TestCase):
+    def test_production_news_logos_are_large_without_consuming_more_layout_width(self):
+        expected = {
+            "ap_news": ("width:72px", "margin-right:-20px"),
+            "cnbc_news": ("width:144px", "grid-template-columns:144px 1fr"),
+            "cnn_news": ("width:76px", "margin-left:-16px"),
+        }
+        for template_id, tokens in expected.items():
+            with self.subTest(template_id=template_id):
+                template = get(template_id)
+                html = render_html(template, build_context(template, {}))
+                for token in tokens:
+                    self.assertIn(token, html)
+
     def test_invalid_overlay_format_falls_back_from_archetype(self):
         from docgen.imagegen import _parse_scene_plan
         raw = json.dumps({
