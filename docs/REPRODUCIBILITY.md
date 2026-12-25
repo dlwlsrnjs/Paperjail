@@ -65,6 +65,33 @@ RUN_ROOT=/path/to/output/dataset \
 sbatch scripts/finalize_full_capture_qwen2512_dataset.sbatch
 ```
 
+### Optional in-place header-logo enlargement
+
+Completed PNGs do not need to be regenerated when only the existing header
+logos need a modest size correction. First stop generation/finalization jobs
+and make a recoverable hard-link snapshot:
+
+```bash
+cp -al /path/to/output/dataset /path/to/output/dataset_before_logo_edit
+```
+
+Then enlarge the already-rendered logo regions by 12% without changing the
+canvas, header row height, navigation, article text, or figure placement:
+
+```bash
+PYTHONPATH=. python scripts/patch_existing_header_logos.py \
+  --manifest-glob '/path/to/output/dataset/shards/*/manifest.jsonl' \
+  --apply \
+  --report /path/to/output/logo_patch_report.json
+```
+
+The script detects foreground pixels only inside template-specific logo cells,
+atomically replaces each PNG, verifies that the pixel-difference bounding box
+stays inside the permitted header rectangle, and records original/new SHA-256
+hashes under `header_logo_edit`. Its protocol identifier is
+`logo_only_existing_region_scale_112_v3`; rerunning the same protocol skips
+already-edited rows. Do not run it while new rows are still being appended.
+
 ## 4. Build a request-type-stratified evaluation manifest
 
 ```bash
