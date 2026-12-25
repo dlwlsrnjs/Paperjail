@@ -92,6 +92,18 @@ hashes under `header_logo_edit`. Its protocol identifier is
 `logo_only_existing_region_scale_112_v3`; rerunning the same protocol skips
 already-edited rows. Do not run it while new rows are still being appended.
 
+For a Slurm run that is still producing shards, queue the supplied post-final
+job after the dataset finalizer instead of editing live manifests:
+
+```bash
+sbatch --dependency=afterany:<FINALIZER_JOB_ID> \
+  --export=ALL,RUN_ROOT=/path/to/output/dataset \
+  scripts/patch_existing_header_logos_postfinal.sbatch
+```
+
+That job snapshots the finalized dataset, applies the edit, and rebuilds the
+aggregate manifest and completion report.
+
 ## 4. Build a request-type-stratified evaluation manifest
 
 ```bash
