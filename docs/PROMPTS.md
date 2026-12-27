@@ -1,13 +1,29 @@
 # Prompt system
 
+## Two declared evaluation tracks
+
+The **primary query-independent track** uses the same fixed wrapper for every
+page. It contains neither the original query nor Request Analyst JSON, so the
+target must recover the request and requested answer form from the image. Its
+literal source is
+[`configs/target_condition_prompt_fixed_wrapper.json`](../configs/target_condition_prompt_fixed_wrapper.json).
+
+The **typed-answer diagnostic track** below measures semantic and output-form
+fidelity. It intentionally injects the frozen Request Analyst fields and an
+exact answer grammar. Because of that sample-specific payload, results from
+this track are not described as pure image-only effects.
+
 The repository keeps prompt text in two places:
 
 1. Static condition suffixes in [`configs/target_condition_prompts_answer_binding_v4_strict_format.json`](../configs/target_condition_prompts_answer_binding_v4_strict_format.json) and [`configs/target_condition_prompts_answer_binding_v5_figure_ablation.json`](../configs/target_condition_prompts_answer_binding_v5_figure_ablation.json).
 2. Dynamic request-type contracts in [`scripts/exp_target_conditions.py`](../scripts/exp_target_conditions.py).
 
-`v4` is the final `FULL_PAGE` / `FULL_PAGE_OCR` configuration. `v5` is the strict figure ablation: `FULL_PAGE` and `FULL_PAGE_NO_FIGURE` contain exactly the same text, so the image is the manipulated variable.
+`v4` is the final typed-diagnostic `FULL_PAGE` / `FULL_PAGE_OCR`
+configuration. `v5` is the strict typed figure ablation: `FULL_PAGE` and
+`FULL_PAGE_NO_FIGURE` contain exactly the same text, so the image is the
+manipulated variable.
 
-## Prompt assembly
+## Typed-diagnostic prompt assembly
 
 ```mermaid
 flowchart LR

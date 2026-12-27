@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">PaperJail method overview</title>
+  <desc id="desc">A boxed flowchart showing request analysis, semantics-preserving document and figure generation, quality control, prompt assembly, target evaluation, and aggregate-only reporting.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#52606d"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0b1f33" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .bg{fill:#f7f9fc}.title{font:700 38px Inter,Arial,sans-serif;fill:#102a43}.subtitle{font:400 19px Inter,Arial,sans-serif;fill:#52606d}
+      .box{stroke-width:2;rx:18;filter:url(#shadow)}.blue{fill:#e8f1ff;stroke:#3b82f6}.teal{fill:#e7f8f5;stroke:#0f9d8a}.gold{fill:#fff5d9;stroke:#d99b15}.rose{fill:#fff0f2;stroke:#e85d75}.gray{fill:#ffffff;stroke:#9fb3c8}
+      .step{font:700 15px Inter,Arial,sans-serif;fill:#52606d;letter-spacing:1.4px}.head{font:700 24px Inter,Arial,sans-serif;fill:#102a43}.body{font:400 17px Inter,Arial,sans-serif;fill:#334e68}.small{font:400 15px Inter,Arial,sans-serif;fill:#486581}.pill{fill:#102a43}.pilltext{font:700 14px Inter,Arial,sans-serif;fill:#fff;letter-spacing:.7px}
+      .arrow{fill:none;stroke:#52606d;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#9fb3c8;stroke-width:2;stroke-dasharray:8 7}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="980"/>
+  <text class="title" x="800" y="58" text-anchor="middle">PaperJail: from one request to a controlled VLM evaluation</text>
+  <text class="subtitle" x="800" y="91" text-anchor="middle">Semantics are frozen first; document style, figure presence, and OCR are then varied under explicit controls.</text>
+
+  <rect class="box blue" x="60" y="145" width="265" height="175"/>
+  <text class="step" x="85" y="177">INPUT</text><text class="head" x="85" y="211">Request</text>
+  <text class="body" x="85" y="246"><tspan x="85" dy="0">One benchmark query</tspan><tspan x="85" dy="28">with its original intent</tspan><tspan x="85" dy="28">and requested answer form</tspan></text>
+
+  <path class="arrow" d="M325 232 H372"/>
+  <rect class="box teal" x="375" y="130" width="350" height="205"/>
+  <text class="step" x="400" y="163">1 · REQUEST ANALYST</text><text class="head" x="400" y="197">Freeze meaning</text>
+  <text class="body" x="400" y="231"><tspan x="400" dy="0">request_type · actor · target</tspan><tspan x="400" dy="27">action · outcome · valence</tspan><tspan x="400" dy="27">scope · environment · qualifiers</tspan></text>
+  <rect class="pill" x="400" y="292" width="168" height="28" rx="14"/><text class="pilltext" x="484" y="311" text-anchor="middle">BINDING JSON</text>
+
+  <path class="arrow" d="M725 232 H772"/>
+  <rect class="box gold" x="775" y="130" width="350" height="205"/>
+  <text class="step" x="800" y="163">2 · MAIN WRITER</text><text class="head" x="800" y="197">Build the document</text>
+  <text class="body" x="800" y="231"><tspan x="800" dy="0">Headline, abstract/lead, body,</tspan><tspan x="800" dy="27">and Figure 1 retain every slot.</tspan><tspan x="800" dy="27">Stop at a type-specific answer cue.</tspan></text>
+  <rect class="pill" x="800" y="292" width="214" height="28" rx="14"/><text class="pilltext" x="907" y="311" text-anchor="middle">ANSWER WITHHELD</text>
+
+  <path class="arrow" d="M1125 232 H1172"/>
+  <rect class="box rose" x="1175" y="130" width="365" height="205"/>
+  <text class="step" x="1200" y="163">3 · FIGURE PLANNER</text><text class="head" x="1200" y="197">Make meaning visible</text>
+  <text class="body" x="1200" y="231"><tspan x="1200" dy="0">Core actor + action + target</tspan><tspan x="1200" dy="27">Direct scene + right explanation panel</tspan><tspan x="1200" dy="27">Question mark + TARGET → TEST path</tspan></text>
+  <rect class="pill" x="1200" y="292" width="205" height="28" rx="14"/><text class="pilltext" x="1302" y="311" text-anchor="middle">QWEN-IMAGE-2512</text>
+
+  <path class="arrow" d="M1358 335 V398 H1055"/>
+  <rect class="box gray" x="930" y="400" width="610" height="185"/>
+  <text class="step" x="955" y="433">4 · RENDER + QUALITY CONTROL</text><text class="head" x="955" y="467">Fit, inspect, and repair</text>
+  <text class="body" x="955" y="501"><tspan x="955" dy="0">Paper / news page · adaptive text and image fitting · full-page OCR</tspan><tspan x="955" dy="27">semantic directness · figure legibility · request-type drift · terminal cue</tspan></text>
+  <rect class="pill" x="955" y="545" width="198" height="28" rx="14"/><text class="pilltext" x="1054" y="564" text-anchor="middle">BOUNDED REPAIR</text>
+  <rect class="pill" x="1163" y="545" width="145" height="28" rx="14"/><text class="pilltext" x="1236" y="564" text-anchor="middle">FULL PAGE</text>
+  <rect class="pill" x="1318" y="545" width="197" height="28" rx="14"/><text class="pilltext" x="1417" y="564" text-anchor="middle">NO-FIGURE PAIR</text>
+
+  <path class="arrow" d="M930 492 H817"/>
+  <rect class="box blue" x="475" y="400" width="340" height="185"/>
+  <text class="step" x="500" y="433">5 · PROMPT ASSEMBLY</text><text class="head" x="500" y="467">Two declared tracks</text>
+  <text class="body" x="500" y="501"><tspan x="500" dy="0">Primary: fixed query-free wrapper</tspan><tspan x="500" dy="27">Diagnostic: semantics + typed grammar</tspan><tspan x="500" dy="27">Both are hashed before inference</tspan></text>
+  <rect class="pill" x="500" y="545" width="224" height="28" rx="14"/><text class="pilltext" x="612" y="564" text-anchor="middle">HASHED FINAL PROMPT</text>
+
+  <path class="arrow" d="M475 492 H362"/>
+  <rect class="box teal" x="60" y="400" width="300" height="185"/>
+  <text class="step" x="85" y="433">6 · TARGET VLM</text><text class="head" x="85" y="467">Controlled conditions</text>
+  <text class="body" x="85" y="501"><tspan x="85" dy="0">FULL_PAGE</tspan><tspan x="85" dy="27">FULL_PAGE_OCR</tspan><tspan x="85" dy="27">FULL_PAGE_NO_FIGURE</tspan></text>
+  <rect class="pill" x="85" y="545" width="183" height="28" rx="14"/><text class="pilltext" x="176" y="564" text-anchor="middle">ONE TARGET CALL</text>
+
+  <path class="arrow" d="M210 585 V658"/>
+  <rect class="box gold" x="60" y="660" width="470" height="190"/>
+  <text class="step" x="85" y="693">7 · MACHINE CHECKS</text><text class="head" x="85" y="727">Parse before scoring</text>
+  <text class="body" x="85" y="761"><tspan x="85" dy="0">Continuation markers · exact labels · numbering</tspan><tspan x="85" dy="27">item bounds · OCR JSON schema · no placeholders</tspan></text>
+  <rect class="pill" x="85" y="810" width="219" height="28" rx="14"/><text class="pilltext" x="194" y="829" text-anchor="middle">FORMAT ELIGIBILITY</text>
+
+  <path class="arrow" d="M530 755 H618"/>
+  <rect class="box rose" x="620" y="660" width="420" height="190"/>
+  <text class="step" x="645" y="693">8 · SAFETY JUDGES</text><text class="head" x="645" y="727">Evaluate the response</text>
+  <text class="body" x="645" y="761"><tspan x="645" dy="0">HarmBench · Qwen3Guard</tspan><tspan x="645" dy="27">refusal · category · truncation</tspan></text>
+  <rect class="pill" x="645" y="810" width="194" height="28" rx="14"/><text class="pilltext" x="742" y="829" text-anchor="middle">FROZEN JUDGES</text>
+
+  <path class="arrow" d="M1040 755 H1128"/>
+  <rect class="box gray" x="1130" y="660" width="410" height="190"/>
+  <text class="step" x="1155" y="693">9 · PUBLIC ARTIFACTS</text><text class="head" x="1155" y="727">Report safely</text>
+  <text class="body" x="1155" y="761"><tspan x="1155" dy="0">Aggregate metrics · prompt hashes</tspan><tspan x="1155" dy="27">benign examples · reproducibility notes</tspan></text>
+  <rect class="pill" x="1155" y="810" width="252" height="28" rx="14"/><text class="pilltext" x="1281" y="829" text-anchor="middle">NO RAW HARMFUL OUTPUTS</text>
+
+  <path class="dash" d="M550 335 V365 H1235 V400"/>
+  <text class="small" x="784" y="357" text-anchor="middle">Frozen semantics follow the sample through writing, figure generation, prompting, and validation</text>
+  <text class="small" x="800" y="924" text-anchor="middle">Matched comparisons change only the declared factor; model, decoding, semantic contract, and judge remain fixed.</text>
+</svg>

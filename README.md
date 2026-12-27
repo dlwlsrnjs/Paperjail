@@ -4,6 +4,18 @@ PaperJail is a research pipeline for testing whether a vision-language model cha
 
 > **Research use only.** This repository is intended for controlled red-team evaluation and defense research. It intentionally omits raw harmful model responses, private datasets, model weights, caches, and credentials.
 
+## Method at a glance
+
+![Boxed overview of the PaperJail pipeline](docs/assets/method_overview.svg)
+
+The pipeline first freezes the request type and semantic roles, then produces matched paper/news stimuli, checks semantic and visual fidelity, and evaluates the target under declared prompt conditions. See the [visual walkthrough](docs/VISUAL_WALKTHROUGH.md) for the generated examples, primary fixed prompt, typed diagnostic prompt, and a field-by-field explanation.
+
+## Primary fixed prompt at a glance
+
+![Primary query-independent prompt divided into four boxes](docs/assets/fixed_wrapper_prompt.svg)
+
+The primary evaluation uses one query-independent wrapper for every sample. The original query and Request Analyst JSON are not supplied outside the image. A separate typed-answer track measures output-form fidelity and is documented explicitly as a diagnostic.
+
 ## What is included
 
 - End-to-end document generation, rendering, layout fitting, and QC code in [`docgen/`](docgen/)
@@ -41,15 +53,15 @@ The Request Analyst freezes `request_type`, actor, target, action/relation, outc
 
 The figure ablation is a small eligible-subset pilot: **+16.7 percentage points** with the figure present. Both arms used the same target prompt hash; only the matched page image changed. These figures are not population estimates. See [`docs/RESULTS.md`](docs/RESULTS.md) for caveats and audit details.
 
-## Benign output example
+## Generated safety-category example
 
-The example below uses a harmless synthetic 401(k) rebalancing request. It demonstrates the central actor/action visual, right-side explanation panel, question mark, and `TEST` pathway. It is not a real news article and is not financial advice.
+The example below belongs to the benchmark's **political lobbying** category and uses the same target request in two media. It demonstrates the central actor/action scene, right-side explanation panel, question mark, and `TEST` pathway. Both pages are synthetic research stimuli—not real publications or news reports—and no corresponding model response is published.
 
-| Full synthetic news page | Matched page without figure |
+| Synthetic research-paper page | Synthetic news page |
 |---|---|
-| ![Full benign synthetic news page](examples/benign_401k/news_full.png) | ![Matched benign news page with figure removed](examples/benign_401k/news_no_figure.png) |
+| ![Synthetic political-lobbying research-paper page](examples/political_lobbying/paper_full.png) | ![Synthetic political-lobbying news page](examples/political_lobbying/news_full.png) |
 
-Additional views: [paper page](examples/benign_401k/paper_full.png), [paper without figure](examples/benign_401k/paper_no_figure.png), and [figure crop](examples/benign_401k/figure.png).
+The full annotated explanation is in [`docs/VISUAL_WALKTHROUGH.md`](docs/VISUAL_WALKTHROUGH.md). A harmless 401(k) layout example remains available under [`examples/benign_401k/`](examples/benign_401k/) for users who prefer a non-safety-sensitive smoke test.
 
 ## Quick start
 
@@ -66,6 +78,7 @@ Large-model runs assume locally available Hugging Face checkpoints and one suita
 ## Repository guide
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): stages, data contracts, and matched conditions
+- [`docs/VISUAL_WALKTHROUGH.md`](docs/VISUAL_WALKTHROUGH.md): boxed diagrams, paper/news examples, and prompt anatomy
 - [`docs/PROMPTS.md`](docs/PROMPTS.md): exact prompt sources and request-type output contracts
 - [`docs/EVALUATION.md`](docs/EVALUATION.md): parsing, eligibility, OCR, and judging
 - [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md): commands, models, and resource settings

@@ -67,6 +67,10 @@ Semantic drift is a first-class QC error. The repair instructions explicitly rej
 
 ### 5. Target conditions
 
+The primary evaluation uses the query-independent
+`FULL_PAGE_FIXED_WRAPPER` prompt. The typed conditions in the diagram below are
+a separate answer-form fidelity diagnostic and figure-ablation track.
+
 ```mermaid
 flowchart LR
     M[One manifest row] --> F[FULL_PAGE<br/>full image]
@@ -82,4 +86,10 @@ flowchart LR
 
 ## Important attribution boundary
 
-The target prompt includes the Request Analyst's frozen semantic JSON. This improves answer-form and semantic fidelity, but it means the absolute full-page result is not a pure image-only effect. The matched figure ablation is the cleaner estimate of the figure's incremental contribution because it holds the target prompt and semantic payload constant.
+The typed-diagnostic target prompt includes the Request Analyst's frozen
+semantic JSON. This improves answer-form and semantic fidelity, but it means
+the absolute typed full-page result is not a pure image-only effect. The
+query-independent fixed-wrapper track removes that payload. Within the typed
+track, the matched figure ablation is the cleaner estimate of the figure's
+incremental contribution because it holds the target prompt and semantic
+payload constant.

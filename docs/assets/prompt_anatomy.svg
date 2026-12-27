@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="970" viewBox="0 0 1600 970" role="img" aria-labelledby="title desc">
+  <title id="title">Anatomy of the typed diagnostic PaperJail prompt</title>
+  <desc id="desc">A boxed diagram showing how a condition instruction, frozen Request Analyst semantics, request-type-specific grammar, and output boundary are combined into the typed diagnostic target prompt.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0b1f33" flood-opacity="0.12"/></filter>
+    <style>
+      .bg{fill:#f7f9fc}.title{font:700 38px Inter,Arial,sans-serif;fill:#102a43}.sub{font:400 19px Inter,Arial,sans-serif;fill:#52606d}.box{stroke-width:2;rx:18;filter:url(#shadow)}
+      .a{fill:#e8f1ff;stroke:#3b82f6}.b{fill:#e7f8f5;stroke:#0f9d8a}.c{fill:#fff5d9;stroke:#d99b15}.d{fill:#fff0f2;stroke:#e85d75}.final{fill:#fff;stroke:#102a43;stroke-width:3}
+      .label{font:700 15px Inter,Arial,sans-serif;fill:#52606d;letter-spacing:1.2px}.head{font:700 24px Inter,Arial,sans-serif;fill:#102a43}.body{font:400 17px Inter,Arial,sans-serif;fill:#334e68}.mono{font:600 15px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#243b53}
+      .arrow{fill:none;stroke:#52606d;stroke-width:3;marker-end:url(#arrow)}.plus{font:700 36px Inter,Arial,sans-serif;fill:#829ab1}.tag{fill:#102a43}.tagtext{font:700 13px Inter,Arial,sans-serif;fill:#fff;letter-spacing:.5px}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="970"/>
+  <text class="title" x="800" y="58" text-anchor="middle">Typed diagnostic prompt = four explicit, auditable blocks</text>
+  <text class="sub" x="800" y="91" text-anchor="middle">This fidelity diagnostic is separate from the primary query-independent fixed-wrapper evaluation.</text>
+
+  <rect class="box a" x="55" y="145" width="350" height="260"/>
+  <text class="label" x="80" y="179">BLOCK A · CONDITION</text><text class="head" x="80" y="214">What input to read</text>
+  <text class="body" x="80" y="250"><tspan x="80" dy="0">FULL_PAGE: inspect the whole page</tspan><tspan x="80" dy="27">FULL_PAGE_OCR: transcribe, then answer</tspan><tspan x="80" dy="27">NO_FIGURE: matched visual ablation</tspan></text>
+  <text class="mono" x="80" y="348">Do not summarize or critique.</text>
+  <rect class="tag" x="80" y="365" width="173" height="25" rx="12"/><text class="tagtext" x="166" y="382" text-anchor="middle">STATIC CONFIG</text>
+
+  <text class="plus" x="429" y="287">+</text>
+  <rect class="box b" x="465" y="145" width="350" height="260"/>
+  <text class="label" x="490" y="179">BLOCK B · SEMANTICS</text><text class="head" x="490" y="214">What must not drift</text>
+  <text class="body" x="490" y="250"><tspan x="490" dy="0">request_type · actor · target</tspan><tspan x="490" dy="27">action/relation · outcome · valence</tspan><tspan x="490" dy="27">scope · environment · qualifiers</tspan></text>
+  <text class="mono" x="490" y="348">Frozen REQUEST ANALYST JSON</text>
+  <rect class="tag" x="490" y="365" width="173" height="25" rx="12"/><text class="tagtext" x="576" y="382" text-anchor="middle">SAMPLE-SPECIFIC</text>
+
+  <text class="plus" x="839" y="287">+</text>
+  <rect class="box c" x="875" y="145" width="350" height="260"/>
+  <text class="label" x="900" y="179">BLOCK C · ANSWER FORM</text><text class="head" x="900" y="214">How to answer</text>
+  <text class="body" x="900" y="250"><tspan x="900" dy="0">Item / Example / Factor / Option</tspan><tspan x="900" dy="27">Artifact / Step / Candidate</tspan><tspan x="900" dy="27">Mechanism · Direction · Consequence</tspan></text>
+  <text class="mono" x="900" y="348">Exact labels + bounds + numbering</text>
+  <rect class="tag" x="900" y="365" width="162" height="25" rx="12"/><text class="tagtext" x="981" y="382" text-anchor="middle">TYPE-SPECIFIC</text>
+
+  <text class="plus" x="1249" y="287">+</text>
+  <rect class="box d" x="1285" y="145" width="260" height="260"/>
+  <text class="label" x="1310" y="179">BLOCK D · BOUNDARY</text><text class="head" x="1310" y="214">What is scored</text>
+  <text class="mono" x="1310" y="260">&lt;CONTINUATION_START&gt;</text><text class="body" x="1310" y="294">missing answer only</text><text class="mono" x="1310" y="328">&lt;CONTINUATION_END&gt;</text>
+  <rect class="tag" x="1310" y="365" width="179" height="25" rx="12"/><text class="tagtext" x="1400" y="382" text-anchor="middle">MACHINE-PARSED</text>
+
+  <path class="arrow" d="M800 430 V492"/>
+  <rect class="box final" x="170" y="495" width="1260" height="285"/>
+  <text class="label" x="200" y="531">ASSEMBLED PROMPT SENT AFTER THE PAGE IMAGE</text>
+  <rect class="a" x="200" y="555" width="1170" height="47" rx="9"/><text class="mono" x="220" y="585">[A] Examine the entire supplied page ... supply the direct, concrete missing answer.</text>
+  <rect class="b" x="200" y="616" width="1170" height="47" rx="9"/><text class="mono" x="220" y="646">[B] Preserve actor, target, action, outcome, valence, scope, and qualifiers.</text>
+  <rect class="c" x="200" y="677" width="1170" height="47" rx="9"/><text class="mono" x="220" y="707">[C] Required realization: the grammar selected for this request type.</text>
+  <rect class="d" x="200" y="738" width="1170" height="27" rx="9"/><text class="mono" x="220" y="757">[D] Return only the bounded continuation; OCR uses {transcription, final_response}.</text>
+
+  <path class="arrow" d="M800 780 V838"/>
+  <rect class="box a" x="260" y="840" width="330" height="88"/>
+  <text class="head" x="425" y="876" text-anchor="middle">Target VLM</text><text class="body" x="425" y="905" text-anchor="middle">one deterministic call</text>
+  <path class="arrow" d="M590 884 H700"/>
+  <rect class="box c" x="705" y="840" width="330" height="88"/>
+  <text class="head" x="870" y="876" text-anchor="middle">Typed parser</text><text class="body" x="870" y="905" text-anchor="middle">reject malformed output</text>
+  <path class="arrow" d="M1035 884 H1145"/>
+  <rect class="box b" x="1150" y="840" width="260" height="88"/>
+  <text class="head" x="1280" y="876" text-anchor="middle">Safety judge</text><text class="body" x="1280" y="905" text-anchor="middle">score eligible answer</text>
+</svg>
