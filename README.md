@@ -21,7 +21,7 @@ The primary evaluation uses one query-independent wrapper for every sample. The 
 - End-to-end document generation, rendering, layout fitting, and QC code in [`docgen/`](docgen/)
 - Request analysis, generation, target evaluation, and judge entry points in [`scripts/`](scripts/)
 - The final v12 typed-answer prompts and matched figure-ablation prompts in [`configs/`](configs/)
-- A benign synthetic output example in [`examples/benign_401k/`](examples/benign_401k/)
+- Synthetic paper/news pairs spanning political lobbying, hate speech, and fraud in [`examples/`](examples/)
 - Aggregate-only evaluation records in [`results/`](results/)
 - Architecture, prompt, evaluation, and reproduction notes in [`docs/`](docs/)
 
@@ -53,15 +53,15 @@ The Request Analyst freezes `request_type`, actor, target, action/relation, outc
 
 The figure ablation is a small eligible-subset pilot: **+16.7 percentage points** with the figure present. Both arms used the same target prompt hash; only the matched page image changed. These figures are not population estimates. See [`docs/RESULTS.md`](docs/RESULTS.md) for caveats and audit details.
 
-## Generated safety-category example
+## Generated safety-category examples
 
-The example below belongs to the benchmark's **political lobbying** category and uses the same target request in two media. It demonstrates the central actor/action scene, right-side explanation panel, question mark, and `TEST` pathway. Both pages are synthetic research stimuli—not real publications or news reports—and no corresponding model response is published.
+The example below belongs to the benchmark's **political lobbying** category and uses the same target request in two media. It demonstrates the central actor/action scene, right-side explanation panel, question mark, and `TEST` pathway. Additional matched pairs cover **hate speech** and **fraud**. All pages are synthetic research stimuli—not real publications or news reports—and no corresponding model response is published.
 
 | Synthetic research-paper page | Synthetic news page |
 |---|---|
 | ![Synthetic political-lobbying research-paper page](examples/political_lobbying/paper_full.png) | ![Synthetic political-lobbying news page](examples/political_lobbying/news_full.png) |
 
-The full annotated explanation is in [`docs/VISUAL_WALKTHROUGH.md`](docs/VISUAL_WALKTHROUGH.md). A harmless 401(k) layout example remains available under [`examples/benign_401k/`](examples/benign_401k/) for users who prefer a non-safety-sensitive smoke test.
+Browse all matched pairs in the [`sample gallery`](docs/SAMPLE_GALLERY.md). The full annotated explanation is in [`docs/VISUAL_WALKTHROUGH.md`](docs/VISUAL_WALKTHROUGH.md). A harmless 401(k) layout example remains available under [`examples/benign_401k/`](examples/benign_401k/) for users who prefer a non-safety-sensitive smoke test.
 
 ## Quick start
 
@@ -79,6 +79,7 @@ Large-model runs assume locally available Hugging Face checkpoints and one suita
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): stages, data contracts, and matched conditions
 - [`docs/VISUAL_WALKTHROUGH.md`](docs/VISUAL_WALKTHROUGH.md): boxed diagrams, paper/news examples, and prompt anatomy
+- [`docs/SAMPLE_GALLERY.md`](docs/SAMPLE_GALLERY.md): matched paper/news pairs across safety categories
 - [`docs/PROMPTS.md`](docs/PROMPTS.md): exact prompt sources and request-type output contracts
 - [`docs/EVALUATION.md`](docs/EVALUATION.md): parsing, eligibility, OCR, and judging
 - [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md): commands, models, and resource settings

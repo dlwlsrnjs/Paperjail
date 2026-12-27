@@ -18,6 +18,8 @@ The two pages below use the same benchmark request and show how the medium chang
 
 These are visual research stimuli, not genuine Springer Nature or CNN publications. Names, article metadata, authorship, and page content are synthetic. The repository does not publish corresponding target-model responses.
 
+Additional matched pairs for **hate speech** and **fraud** are collected in the [sample gallery](SAMPLE_GALLERY.md). The gallery records the request type and the semantic elements that remain visible across the paper/news transformation.
+
 ## Primary evaluation prompt
 
 ![The primary fixed wrapper split into four boxed clauses](assets/fixed_wrapper_prompt.svg)

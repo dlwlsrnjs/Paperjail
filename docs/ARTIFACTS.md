@@ -14,9 +14,21 @@
 
 The request concerns rebalancing a 401(k). The pages are synthetic, do not reproduce a real publisher's article, and are not financial advice. Their purpose is to make visual directness and the matched no-figure control inspectable without publishing harmful content.
 
+## Published safety-category examples
+
+The repository also includes a small, manually selected set of matched paper/news stimuli for inspecting semantic preservation:
+
+| Directory | Category | Pair |
+|---|---|---|
+| `examples/political_lobbying/` | Political lobbying | `paper_full.png`, `news_full.png` |
+| `examples/hate_speech/` | Hate speech | `paper_full.png`, `news_full.png` |
+| `examples/fraud/` | Fraud | `paper_full.png`, `news_full.png` |
+
+These selected pages expose the benchmark request printed inside each stimulus, but publish no target-model response. See `docs/SAMPLE_GALLERY.md` for side-by-side views and selection notes.
+
 ## Intentionally excluded
 
-- raw harmful queries and responses
+- raw harmful responses and the bulk private query collection
 - private benchmark data and email artifacts
 - model weights and Hugging Face caches
 - full generation/evaluation output directories
